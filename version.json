@@ -1,11 +1,11 @@
 {
-  "version_code": 301,
-  "version_name": "3.0.1",
+  "version_code": 302,
+  "version_name": "3.0.2",
   "min_supported_version_code": 1,
   "changelog": [
-    "DUI AI v3.0.1 — Model picker right in the chat: tap the model chip next to Build / Ask first to switch models without leaving the conversation",
-    "The chip shows the model in use; the picker groups models by provider with search and respects the models turned off in Settings → OpenCode",
-    "Everything from v3.0.0: DUI AI rebrand, violet-cyan prism icon, com.dui.ai package, own update channel"
+    "DUI AI v3.0.2 — Fix: OpenCode and Claude Code could not reach the internet on the com.dui.ai build (getaddrinfo EAI_AGAIN opencode.ai with every free model)",
+    "The bundled glibc was compiled for Termux's /data/data/com.termux path, which is another app's private folder here; its resolv.conf/hosts could not be read, so DNS failed. The app now rewrites that prefix to its own package on install and on every server start",
+    "Everything from v3.0.1: model picker chip next to Build / Ask first, DUI AI rebrand, violet-cyan prism icon, own update channel"
   ],
   "is_critical": false
 }

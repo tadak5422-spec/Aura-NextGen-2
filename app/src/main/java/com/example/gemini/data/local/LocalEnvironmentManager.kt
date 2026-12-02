@@ -1881,6 +1881,89 @@ object LocalEnvironmentManager {
         }
     }
 
+    /**
+     * The bundled glibc (glibc-min-arm64.tar.xz) is built for Termux's prefix and bakes
+     * `/data/data/com.termux` into libc, ld.so and libresolv. In a build whose applicationId is not
+     * `com.termux` (the standard flavor, e.g. `com.dui.ai`) that path points at another app's private
+     * directory: glibc then cannot read glibc/etc/resolv.conf or hosts and every lookup made by the
+     * OpenCode CLI (Bun) fails with `getaddrinfo EAI_AGAIN opencode.ai`. Rewrite the prefix inside
+     * the binaries to this app's own directory. Same-length names are swapped byte for byte; a
+     * shorter name is NUL-padded (C strings end at the first NUL, so the file stays valid).
+     */
+    private fun patchGlibcPrefix(context: Context, glibcDir: File): Boolean {
+        val packageName = context.packageName
+        if (packageName == "com.termux") return true
+        val libDir = File(glibcDir, "lib")
+        if (!libDir.isDirectory) return false
+
+        val old = "/data/data/com.termux".toByteArray(Charsets.UTF_8)
+        val actual = "/data/data/$packageName".toByteArray(Charsets.UTF_8)
+        if (actual.size > old.size) {
+            Log.w(TAG, "Cannot patch glibc prefix: $packageName is longer than com.termux")
+            return false
+        }
+        val replacement = actual + ByteArray(old.size - actual.size)
+
+        var ok = true
+        libDir.listFiles()?.forEach { file ->
+            if (!file.isFile || file.length() == 0L || isSymlink(file)) return@forEach
+            try {
+                val bytes = file.readBytes()
+                var at = indexOfBytes(bytes, old)
+                if (at < 0) return@forEach
+                var count = 0
+                while (at >= 0) {
+                    replacement.copyInto(bytes, at)
+                    count++
+                    at = indexOfBytes(bytes, old, at + old.size)
+                }
+                // write beside it and rename: replacing the path is safe even while a running process
+                // still has the old library mapped (a plain overwrite fails with ETXTBSY)
+                val tmp = File(file.parentFile, file.name + ".prefix-new")
+                tmp.writeBytes(bytes)
+                try { Os.chmod(tmp.absolutePath, 493) } catch (_: Exception) {}
+                if (!tmp.renameTo(file)) {
+                    val backup = File(file.parentFile, file.name + ".prefix-old")
+                    if (file.renameTo(backup)) {
+                        if (!tmp.renameTo(file)) {
+                            backup.renameTo(file)
+                            tmp.delete()
+                            ok = false
+                        } else {
+                            backup.delete()
+                        }
+                    } else {
+                        tmp.delete()
+                        ok = false
+                    }
+                }
+                Log.i(TAG, "Patched glibc prefix in ${file.name} ($count occurrence(s))")
+            } catch (e: Exception) {
+                ok = false
+                Log.w(TAG, "Glibc prefix patch failed for ${file.name}: ${e.message}")
+            }
+        }
+        return ok
+    }
+
+    private fun indexOfBytes(haystack: ByteArray, needle: ByteArray, from: Int = 0): Int {
+        if (needle.isEmpty()) return -1
+        val last = haystack.size - needle.size
+        var i = from.coerceAtLeast(0)
+        outer@ while (i <= last) {
+            var j = 0
+            while (j < needle.size) {
+                if (haystack[i + j] != needle[j]) {
+                    i++
+                    continue@outer
+                }
+                j++
+            }
+            return i
+        }
+        return -1
+    }
+
     private fun extractGlibcMinAsset(context: Context, prefixDir: File): Boolean {
         log("Checking for bundled minimal Glibc runtime...")
         // shipped xz-compressed: 4.3 MB -> 1.2 MB in the APK
@@ -1934,6 +2017,7 @@ object LocalEnvironmentManager {
                 }
             }
             log("✓ Successfully unpacked bundled Glibc runtime ($extractedFiles files) from $assetName into ${glibcDir.absolutePath}")
+            patchGlibcPrefix(context, glibcDir)
             true
         } catch (e: Exception) {
             val err = "❌ Failed extracting glibc-min asset: ${e.localizedMessage ?: e.message}"
@@ -1952,6 +2036,8 @@ object LocalEnvironmentManager {
         if (!ldLinux.exists()) {
             extractGlibcMinAsset(context, prefixDir)
         }
+        // fix installs made before the prefix patch existed (e.g. updating from v3.0.0/3.0.1)
+        patchGlibcPrefix(context, glibcDir)
 
         // Configure Glibc DNS & NSS resolver
         val glibcEtc = File(glibcDir, "etc")
