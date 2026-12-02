@@ -59,9 +59,10 @@ android {
     signingConfigs {
         create("release") {
             storeFile = file("release.jks")
-            storePassword = "123456"
-            keyAlias = "antigem"
-            keyPassword = "123456"
+            // CI passes these from repository secrets; local builds fall back to the old shared values.
+            storePassword = System.getenv("RELEASE_STORE_PASSWORD") ?: "123456"
+            keyAlias = System.getenv("RELEASE_KEY_ALIAS") ?: "antigem"
+            keyPassword = System.getenv("RELEASE_KEY_PASSWORD") ?: "123456"
         }
         // Cloud debug artifacts use a stable, private CI keystore when present, so an updated APK can
         // install over the previous CI build instead of receiving a different runner-generated debug key.
