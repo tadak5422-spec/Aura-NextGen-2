@@ -3233,7 +3233,13 @@ fun ChatScreen(
                     com.example.gemini.ui.claude.ClaudeControlsStrip(claudeBackend, viewModel.claudePrefs)
                 }
                 if (isOpenCodeChat) {
-                    com.example.gemini.ui.opencode.OpenCodeControlsStrip(openCodeBackend)
+                    com.example.gemini.ui.opencode.OpenCodeControlsStrip(
+                        openCodeBackend,
+                        onOpenSettings = {
+                            openCodeSettingsPage = com.example.gemini.ui.opencode.OpenCodeSettingsPage.PROVIDERS
+                            showSettingsDialog = true
+                        }
+                    )
                 }
                 if (isCodexChat) {
                     com.example.gemini.ui.codex.CodexControlsStrip(codexBackend)

@@ -1,11 +1,11 @@
 {
-  "version_code": 300,
-  "version_name": "3.0.0",
+  "version_code": 301,
+  "version_name": "3.0.1",
   "min_supported_version_code": 1,
   "changelog": [
-    "DUI AI v3.0.0 — Full rebrand: new name, new prism icon (Violet → Cyan), new package com.dui.ai",
-    "Based on Aura AI v2.4.19 (Phone Control Kernel, FoneClaw/Phone-MCP tools, voice operator, @swarm multi-agent chat)",
-    "Fully signed release builds with the DUI AI keystore; in-app updates now point to this repository"
+    "DUI AI v3.0.1 — Model picker right in the chat: tap the model chip next to Build / Ask first to switch models without leaving the conversation",
+    "The chip shows the model in use; the picker groups models by provider with search and respects the models turned off in Settings → OpenCode",
+    "Everything from v3.0.0: DUI AI rebrand, violet-cyan prism icon, com.dui.ai package, own update channel"
   ],
   "is_critical": false
 }

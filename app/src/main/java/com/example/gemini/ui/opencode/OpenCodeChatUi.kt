@@ -17,6 +17,7 @@ import androidx.compose.material.icons.outlined.Extension
 import androidx.compose.material.icons.outlined.FolderOpen
 import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material.icons.outlined.Lightbulb
+import androidx.compose.material.icons.outlined.Memory
 import androidx.compose.material.icons.outlined.Psychology
 import androidx.compose.material.icons.outlined.WarningAmber
 import androidx.compose.material.icons.outlined.Rule
@@ -123,6 +124,13 @@ fun openCodeModeIcon(mode: String): ImageVector = when (mode) {
     else -> Icons.Outlined.PanTool
 }
 
+/** Chip label of the model in use: its name, shortened; "Model" until one is known. */
+fun openCodeModelLabel(name: String?): String {
+    val clean = name?.trim().orEmpty()
+    if (clean.isBlank()) return "Model"
+    return if (clean.length <= 22) clean else clean.take(21).trimEnd() + "…"
+}
+
 /** Icon of an OpenCode agent (Build / Plan / the user's own). */
 fun openCodeAgentIcon(id: String): ImageVector = when (id) {
     "plan" -> Icons.Outlined.Lightbulb
@@ -136,15 +144,18 @@ private fun openCodeAgentDescription(a: com.example.gemini.data.agent.opencode.O
     else -> a.description.ifBlank { "Your own agent from the OpenCode config." }
 }
 
-/** OpenCode chat controls above the input: agent (Build / Plan), approval mode, and the retry / compaction notice. */
+/** OpenCode chat controls above the input: agent (Build / Plan), approval mode, model, and the retry / compaction notice. */
 @Composable
-fun OpenCodeControlsStrip(backend: OpenCodeChatBackend) {
+fun OpenCodeControlsStrip(backend: OpenCodeChatBackend, onOpenSettings: () -> Unit = {}) {
     val agents by backend.agents.collectAsState()
     val agent by backend.agent.collectAsState()
     val mode by backend.permissionMode.collectAsState()
+    val models by backend.availableModels.collectAsState()
+    val selectedModel by backend.selectedModelId.collectAsState()
     val notice by backend.notice.collectAsState()
     var agentSheet by remember { mutableStateOf(false) }
     var modeSheet by remember { mutableStateOf(false) }
+    var modelSheet by remember { mutableStateOf(false) }
     Column(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 2.dp)) {
         notice?.let {
             Row(Modifier.fillMaxWidth().padding(bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -169,7 +180,19 @@ fun OpenCodeControlsStrip(backend: OpenCodeChatBackend) {
                 color = if (mode == OpenCodePreferences.MODE_AUTO) openCodeModeColor(mode) else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.75f),
                 onClick = { modeSheet = true }
             )
+            ControlChip(
+                text = openCodeModelLabel(models.firstOrNull { it.id == selectedModel }?.displayName),
+                icon = Icons.Outlined.Memory,
+                color = OpenCodeAccent,
+                onClick = { modelSheet = true }
+            )
         }
+    }
+    if (modelSheet) {
+        OpenCodeModelSheet(backend, onOpenSettings = {
+            modelSheet = false
+            onOpenSettings()
+        }, onDismiss = { modelSheet = false })
     }
     if (agentSheet) {
         val list = agents.ifEmpty {
