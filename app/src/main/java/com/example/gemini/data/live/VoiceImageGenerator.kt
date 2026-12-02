@@ -28,10 +28,10 @@ import java.util.Locale
 import java.util.concurrent.TimeUnit
 
 /**
- * Direct native image generator for Aura Voice.
+ * Direct native image generator for DUI AI Voice.
  * Uses Gemini REST `generateContent` image models (primary: `gemini-nano-banana-2.1`)
  * so voice requests ("mere liye ek cat ki image banao") never refuse or stall,
- * saves directly into Aura's gallery directory, and warms HubMediaResolver dimensions.
+ * saves directly into DUI AI's gallery directory, and warms HubMediaResolver dimensions.
  */
 object VoiceImageGenerator {
     private const val TAG = "VoiceImageGenerator"
@@ -271,10 +271,10 @@ object VoiceImageGenerator {
             .trim('_')
             .take(28)
             .ifBlank { "image" }
-        val fileName = "aura_${slug}_${System.currentTimeMillis()}.$ext"
+        val fileName = "dui_${slug}_${System.currentTimeMillis()}.$ext"
 
         val candidateDirs = listOf(
-            File("/sdcard/Pictures/AURA_Vision"),
+            File("/sdcard/Pictures/DUIAI_Vision"),
             File(context.filesDir, "images")
         )
         for (dir in candidateDirs) {

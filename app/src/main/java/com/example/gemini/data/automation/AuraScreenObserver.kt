@@ -14,7 +14,7 @@ import kotlinx.coroutines.launch
 import java.util.Locale
 
 /**
- * Continuous, proactive screen monitor for Aura AI.
+ * Continuous, proactive screen monitor for DUI AI.
  * Immediately detects visual changes, window transitions, active dialogs,
  * and provides real-time state feedback for step-by-step guidance without waiting
  * for user queries.

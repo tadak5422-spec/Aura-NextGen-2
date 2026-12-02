@@ -112,7 +112,7 @@ enum class SettingsSection(val title: String, val subtitle: String) {
     GLOBAL_CONTEXT("Global context", "What every chat is told about this app, and your own instructions"),
     AGENT_MEMORY("Agent memory & history", "Memories every agent keeps across chats"),
     AGENT_HISTORY("Saved chats", "Read, edit or remove saved chat transcripts"),
-    JARVIS("Aura Voice", "Hands-free voice control of the whole app"),
+    JARVIS("DUI AI Voice", "Hands-free voice control of the whole app"),
     JARVIS_PERMISSIONS("System Authorizations", "Permissions & Privacy Control"),
     JARVIS_CONTACTS("Contacts & Quick Dial", "WhatsApp & Call contacts with custom nicknames"),
     JARVIS_WA_AUTO_REPLY("WhatsApp Auto-Reply", "Smart Confirm Mode default & Direct Saved Contacts toggle"),
@@ -6248,7 +6248,7 @@ private fun DataProtectionSubScreen(
 
                 Spacer(modifier = Modifier.height(10.dp))
                 Text(
-                    text = "When enabled, tapping 'Clear Data' in phone App Info opens Aura AI's Space Manager instead of erasing everything at once — so you can clear cache safely without losing chats.",
+                    text = "When enabled, tapping 'Clear Data' in phone App Info opens DUI AI's Space Manager instead of erasing everything at once — so you can clear cache safely without losing chats.",
                     fontSize = 12.sp,
                     color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
                     lineHeight = 16.sp
@@ -6281,7 +6281,7 @@ private fun DataProtectionSubScreen(
             title = { Text("Turn Off Uninstall Protection?") },
             text = {
                 Text(
-                    "Turning this off allows Aura AI to be uninstalled normally from your home screen.",
+                    "Turning this off allows DUI AI to be uninstalled normally from your home screen.",
                     fontSize = 13.sp
                 )
             },
@@ -8441,7 +8441,7 @@ private fun AboutSubScreen(
             }
         }
 
-        // 4. GitHub & External Links (AGY IDE Bridge Binary card hidden; 3rd Aura AI Repository card added)
+        // 4. GitHub & External Links (AGY IDE Bridge Binary card hidden; 3rd DUI AI Repository card added)
         Card(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(14.dp),
@@ -8462,7 +8462,7 @@ private fun AboutSubScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clickable {
-                            val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/Akash420421/Aura-NextGen-2"))
+                            val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/tadak5422-spec/Aura-NextGen-2"))
                             context.startActivity(intent)
                         }
                 ) {
@@ -8483,13 +8483,13 @@ private fun AboutSubScreen(
                             )
                             Column {
                                 Text(
-                                    text = "Aura AI Repository",
+                                    text = "DUI AI Repository",
                                     fontSize = 13.sp,
                                     fontWeight = FontWeight.Medium,
                                     color = MaterialTheme.colorScheme.onSurface
                                 )
                                 Text(
-                                    text = "github.com/Akash420421/Aura-NextGen-2",
+                                    text = "github.com/tadak5422-spec/Aura-NextGen-2",
                                     fontSize = 11.sp,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )

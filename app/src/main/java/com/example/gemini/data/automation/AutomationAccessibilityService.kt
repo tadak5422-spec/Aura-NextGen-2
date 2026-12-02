@@ -38,7 +38,7 @@ import java.util.Locale
 import kotlin.coroutines.resume
 
 /**
- * The system binds this once the user turns on "Aura AI Automation" in Accessibility settings.
+ * The system binds this once the user turns on "DUI AI Automation" in Accessibility settings.
  */
 class AutomationAccessibilityService : AccessibilityService() {
 
@@ -139,10 +139,10 @@ class AutomationAccessibilityService : AccessibilityService() {
                     nm.createNotificationChannel(
                         NotificationChannel(
                             WATCHDOG_CHANNEL_ID,
-                            "Aura Automation Status",
+                            "DUI AI Automation Status",
                             NotificationManager.IMPORTANCE_HIGH
                         ).apply {
-                            description = "Alerts when Aura AI Automation stops in the background or needs battery exemption"
+                            description = "Alerts when DUI AI Automation stops in the background or needs battery exemption"
                         }
                     )
                 }
@@ -220,7 +220,7 @@ class AutomationAccessibilityService : AccessibilityService() {
                 prefs.edit().putBoolean(KEY_OEM_AUTOSTART_SHOWN, true).apply()
                 postWatchdogNotification(
                     context = applicationContext,
-                    title = "Keep Aura AI Automation Active",
+                    title = "Keep DUI AI Automation Active",
                     message = "Background auto-start enable karein taaki ${Build.MANUFACTURER} battery saver service band na kare.",
                     targetIntent = AuraPermissionGate.buildOemAutoStartIntent(applicationContext),
                     notifId = OEM_AUTOSTART_NOTIF_ID
@@ -301,7 +301,7 @@ class AutomationAccessibilityService : AccessibilityService() {
                 Log.w(TAG, "Accessibility service disconnected ($reason) while still enabled in Settings")
                 postWatchdogNotification(
                     context = this,
-                    title = "Aura AI Automation Stopped",
+                    title = "DUI AI Automation Stopped",
                     message = "Accessibility Service band ho gayi. Tap karke ON karo."
                 )
             }
@@ -396,12 +396,12 @@ class AutomationAccessibilityService : AccessibilityService() {
     }
 
     private fun isOwnAuraPackage(pkg: String): Boolean {
-        return pkg == packageName || pkg == "com.example.gemini" || pkg == "com.aura.ai"
+        return pkg == packageName || pkg == "com.example.gemini" || pkg == "com.dui.ai"
     }
 
     /**
      * Returns true when a third-party/external Android app (e.g. Instagram, YouTube, Chrome, Settings)
-     * is currently focused on screen rather than Aura itself.
+     * is currently focused on screen rather than DUI AI itself.
      */
     fun isExternalAppForeground(): Boolean {
         try {
@@ -423,7 +423,7 @@ class AutomationAccessibilityService : AccessibilityService() {
     }
 
     /**
-     * Returns all active non-Aura application window roots (main window + PopupWindow menus,
+     * Returns all active non-DUI AI application window roots (main window + PopupWindow menus,
      * context sheets, dialogs) ordered top-most / focused / active first so popup menus
      * like Chrome's "New Incognito tab" are never missed.
      */
@@ -1814,7 +1814,7 @@ class AutomationAccessibilityService : AccessibilityService() {
                         }
 
                         val pkg = sub.packageName?.toString() ?: ""
-                        if (pkg == packageName || text.contains("aura", true) || desc.contains("aura", true)) {
+                        if (pkg == packageName || text.contains("dui", true) || desc.contains("dui", true) || text.contains("aura", true) || desc.contains("aura", true)) {
                             isAura = true
                         }
                     }
@@ -1993,11 +1993,11 @@ class AutomationAccessibilityService : AccessibilityService() {
             val visibleCards = findVisibleTaskCards()
             if (visibleCards.isEmpty()) break
 
-            // Check if top card is Aura's own card
+            // Check if top card is DUI AI's own card
             val topCard = visibleCards.firstOrNull()
             if (topCard != null && topCard.isAura) {
-                Log.i(TAG, "Aura app card is centered in recents. Swiping horizontally to preserve active session.")
-                // Swipe horizontally to shift Aura away
+                Log.i(TAG, "DUI AI app card is centered in recents. Swiping horizontally to preserve active session.")
+                // Swipe horizontally to shift DUI AI away
                 val shiftPath = Path().apply {
                     moveTo(w * 0.25f, h * 0.50f)
                     lineTo(w * 0.75f, h * 0.50f)

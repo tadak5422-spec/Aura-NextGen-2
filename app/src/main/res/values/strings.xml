@@ -1,9 +1,9 @@
 <resources>
-    <string name="app_name">Aura AI</string>
+    <string name="app_name">DUI AI</string>
     <string name="anti_term_name">AntiTerm</string>
     <string name="termux_name">Termux</string>
-    <string name="accessibility_service_name">Aura AI Automation</string>
-    <string name="accessibility_service_description">Lets Aura AI read the screen, take screenshots, tap, swipe, type and control apps when you ask it to.</string>
+    <string name="accessibility_service_name">DUI AI Automation</string>
+    <string name="accessibility_service_description">Lets DUI AI read the screen, take screenshots, tap, swipe, type and control apps when you ask it to.</string>
     <string name="copy_text">Copy</string>
     <string name="paste_text">Paste</string>
     <string name="text_selection_more">More</string>

@@ -1,12 +1,11 @@
 {
-  "version_code": 259,
-  "version_name": "2.4.19",
+  "version_code": 300,
+  "version_name": "3.0.0",
   "min_supported_version_code": 1,
   "changelog": [
-    "Aura AI v2.4.19 — Unified Phone Control Architecture (Sanna/AdbPhoneAgent/FoneClaw/DeVA/phone-for-ai-agent/Phone-MCP) & Personal AI Voice Operator/Companion System Prompt",
-    "Added FoneClaw & Phone-MCP voice tools (read_sms_messages, read_call_logs, manage_calendar, get_device_health, device_permission_audit, manage_notifications, search_device_files, open_latest_screenshot), SnapshotGuard + ActionHistoryTracker + RiskPolicyGate (Quiz Read-Only Lock) + 1-tap Runtime Permission dialog",
-    "Fixed Part 1+2 voice/browser issues: today trends never forced into /last30days, personalized Chat welcome, Italian ASR hallucination filter, cross-chat Discovery routing & clean titles, localhost:3000 preview reuse, browser_eval_js + delegate_browser_task_to_chat, WebView audio stop, WhatsApp search-vs-composer & @mention attribution, Reels scroll & Quiz click lock",
-    "Added Chat @swarm/@planner/@researcher/@coder/@reviewer/@tester Multi-Agent Collaboration Room & OpenCode Free-Tier 1-Tap Quick Start"
+    "DUI AI v3.0.0 — Full rebrand: new name, new prism icon (Violet → Cyan), new package com.dui.ai",
+    "Based on Aura AI v2.4.19 (Phone Control Kernel, FoneClaw/Phone-MCP tools, voice operator, @swarm multi-agent chat)",
+    "Fully signed release builds with the DUI AI keystore; in-app updates now point to this repository"
   ],
   "is_critical": false
 }

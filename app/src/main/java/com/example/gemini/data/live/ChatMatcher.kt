@@ -225,7 +225,7 @@ object ChatMatcher {
     }
 
     /**
-     * Detects phrases meant to switch chats (used as safety net if Voice calls click_ui_element on Aura).
+     * Detects phrases meant to switch chats (used as safety net if Voice calls click_ui_element on DUI AI).
      */
     fun isLikelyChatOpenPhrase(targetName: String): Boolean {
         val lower = targetName.trim().lowercase(Locale.ROOT)

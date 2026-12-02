@@ -158,7 +158,7 @@ object AuraContactsManager {
     }
 
     /**
-     * Matches an incoming WhatsApp sender title against Aura's custom saved contacts
+     * Matches an incoming WhatsApp sender title against DUI AI's custom saved contacts
      * using exact/normalized comparisons to avoid false auto-reply matches.
      */
     fun findAutoReplyContactMatch(senderDisplay: String): ContactItem? {

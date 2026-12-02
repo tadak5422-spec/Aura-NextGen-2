@@ -55,7 +55,7 @@ object LiveDataApiClient {
         val expiresAtMs: Long
     )
 
-    private const val USER_AGENT = "AuraAI-Android/2.4 (contact: aura-app@local)"
+    private const val USER_AGENT = "DUIAI-Android/2.4 (contact: aura-app@local)"
     private const val MAX_RESPONSE_BYTES = 512 * 1024
 
     private val jsonParser = Json {
@@ -176,7 +176,7 @@ object LiveDataApiClient {
                 category = cat,
                 title = "Unsupported category",
                 summary = "Unknown live data category '$category'. Supported: weather, currency, crypto, dictionary, wikipedia, arxiv, ifsc, mutual_fund, pincode, osv, npm, icons, earthquakes, recipe, food, holidays, space, joke, radio.",
-                sourceName = "Aura LiveData",
+                sourceName = "DUI AI LiveData",
                 sourceUrl = ""
             )
         }

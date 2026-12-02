@@ -120,7 +120,7 @@ object DeviceControlHelper {
         defaultStream: String = "music"
     ): ParsedVolumeCommand? {
         val normalized = HindiAsrNormalizer.normalize(input)
-            .replace(Regex("(?i)^(hey\\s+aura|ok\\s+aura|hi\\s+aura|aura|hey\\s+jarvis|ok\\s+jarvis|jarvis)[,\\s]+"), "")
+            .replace(Regex("(?i)^(hey\\s+dui(\\s+ai)?|ok\\s+dui(\\s+ai)?|hi\\s+dui(\\s+ai)?|dui(\\s+ai)?|hey\\s+aura|ok\\s+aura|hi\\s+aura|aura|hey\\s+jarvis|ok\\s+jarvis|jarvis)[,\\s]+"), "")
             .replace(Regex("[.,!?;\"']+$"), "")
             .replace(Regex("\\s+"), " ")
             .trim()

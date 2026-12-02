@@ -41,7 +41,7 @@ android {
     namespace = "com.example.gemini"
     compileSdk = 36
     defaultConfig {
-        applicationId = "com.aura.ai"
+        applicationId = "com.dui.ai"
         minSdk = 24
         targetSdk = 28
         versionCode = appVersionCode
@@ -89,7 +89,7 @@ android {
         // Dedicated fork ports avoid attaching to another installed AntiGem/Termux bridge or hub.
         create("standard") {
             dimension = "mode"
-            applicationId = "com.aura.ai"
+            applicationId = "com.dui.ai"
             buildConfigField("int", "BRIDGE_PORT", "1244")
             buildConfigField("int", "HUB_PORT", "1245")
             buildConfigField("int", "BROWSER_MCP_PORT", "8769")
@@ -97,7 +97,7 @@ android {
         }
         create("termux") {
             dimension = "mode"
-            applicationId = if (isAiStudioContainer) "com.aura.ai" else "com.termux"
+            applicationId = if (isAiStudioContainer) "com.dui.ai" else "com.termux"
             buildConfigField("int", "BRIDGE_PORT", "1244")
             buildConfigField("int", "HUB_PORT", "1245")
             buildConfigField("int", "BROWSER_MCP_PORT", "8769")
@@ -133,7 +133,7 @@ android {
     }
 
     base {
-        archivesName.set("antiGem")
+        archivesName.set("duiai")
     }
 
     compileOptions {

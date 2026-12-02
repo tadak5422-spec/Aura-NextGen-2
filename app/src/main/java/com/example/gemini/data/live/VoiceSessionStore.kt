@@ -24,7 +24,7 @@ import java.util.Locale
 import java.util.UUID
 
 /**
- * High-durability local persistence store for Aura Live Voice sessions.
+ * High-durability local persistence store for DUI AI Live Voice sessions.
  * Backed by ChatDatabase (Room/SQLite) and JSON file backups.
  * All user and assistant speech turns are saved permanently in real time.
  * Sessions appear in Drawer -> Voice, survive app restarts, and sync live to ChatScreen.

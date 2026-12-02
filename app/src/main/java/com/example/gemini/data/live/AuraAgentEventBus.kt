@@ -79,7 +79,7 @@ data class ActiveProjectContext(
 
 /**
  * Unified real-time agent lifecycle events emitted by Antigravity/Chat backends and
- * LocalPreviewServerRunner so Aura Voice can proactively narrate milestones, questions,
+ * LocalPreviewServerRunner so DUI AI Voice can proactively narrate milestones, questions,
  * completions, previews, and genuine errors as ONE unified assistant.
  */
 sealed class AuraAgentEvent {
@@ -138,7 +138,7 @@ sealed class AuraAgentEvent {
         override val timestamp: Long = System.currentTimeMillis()
     ) : AuraAgentEvent()
 
-    /** Notification that Aura executed a background Direct Auto-Reply on WhatsApp. */
+    /** Notification that DUI AI executed a background Direct Auto-Reply on WhatsApp. */
     data class WhatsAppAutoReplied(
         override val conversationId: String = "whatsapp_auto_reply",
         val messageId: String,

@@ -347,7 +347,7 @@ object FoneClawSystemTools {
             if (!granted) missing += p.name
         }
         val msg = if (missing.isEmpty()) {
-            "All key Aura permissions are granted."
+            "All key DUI AI permissions are granted."
         } else {
             "Granted: ${AuraPermissionGate.PermissionType.values().size - missing.size}, Missing: ${missing.joinToString(", ")}."
         }

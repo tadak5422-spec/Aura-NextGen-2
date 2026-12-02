@@ -88,8 +88,8 @@ fun JarvisSettingsScreen(cardBg: Color, cardBorder: BorderStroke, onOpen: (Jarvi
                         else -> "Smart Confirm Mode"
                     }
                 ),
-                row(JarvisSettingsPage.SETUP, I.Checklist, c.success, "Setup for Aura Voice"),
-                row(JarvisSettingsPage.WAKE, I.Hearing, c.accentTeal, "Waking Aura", if (hotword == "phrase") "Wake phrase" else "Button"),
+                row(JarvisSettingsPage.SETUP, I.Checklist, c.success, "Setup for DUI AI Voice"),
+                row(JarvisSettingsPage.WAKE, I.Hearing, c.accentTeal, "Waking DUI AI", if (hotword == "phrase") "Wake phrase" else "Button"),
                 row(JarvisSettingsPage.PERSONALITY, I.Face, c.accentPink, "Personality & you"),
                 row(JarvisSettingsPage.SCREEN, I.Visibility, c.info, "Screen & look")
             )
@@ -210,7 +210,7 @@ fun JarvisSettingsSectionPage(page: JarvisSettingsPage, cardBg: Color, cardBorde
                 } else {
                     if (agent == null) {
                         JHint("Pick the agent Jarvis talks to first (Settings → Jarvis → Agent).")
-                    } else JCard(cardBg, cardBorder, "Setup for Aura Voice") {
+                    } else JCard(cardBg, cardBorder, "Setup for DUI AI Voice") {
                         val deviceId = remember(context) {
                             runCatching { android.provider.Settings.Secure.getString(context.contentResolver, android.provider.Settings.Secure.ANDROID_ID) ?: "" }.getOrDefault("")
                         }
@@ -463,7 +463,7 @@ fun JarvisSettingsSectionPage(page: JarvisSettingsPage, cardBg: Color, cardBorde
                     val engine by P.ttsEngine.state.collectAsState()
                     JChips(
                         listOf(
-                            "deepgram" to "Deepgram Aura",
+                            "deepgram" to "Deepgram DUI AI",
                             "gemini" to "Google Gemini",
                             "android" to "This device",
                             "google_cloud" to "Google Cloud",
@@ -490,7 +490,7 @@ fun JarvisSettingsSectionPage(page: JarvisSettingsPage, cardBg: Color, cardBorde
                     } else if (engine == "deepgram") {
                         val dgKey by P.deepgramApiKey.state.collectAsState()
                         JField("Deepgram API key", dgKey, secret = true) { P.deepgramApiKey.set(it) }
-                        JHint("Ultra-fast human studio voice powered by Deepgram Aura (\$200 free trial active).")
+                        JHint("Ultra-fast human studio voice powered by Deepgram DUI AI (\$200 free trial active).")
                         Text("Voice", fontSize = 13.sp, fontWeight = FontWeight.Medium)
                         JChips(
                             listOf(
@@ -600,7 +600,7 @@ fun JarvisSettingsSectionPage(page: JarvisSettingsPage, cardBg: Color, cardBorde
                         if (engine == "google_cloud") {
                             JField("Voice name (e.g. en-US-Neural2-F)", voice) { P.ttsVoice.set(it) }
                             JField("Language code (e.g. en-US)", language) { P.ttsLanguage.set(it) }
-                            JHint("Note: If using a Google AI Studio key (AIzaSy...), Aura AI automatically routes to Gemini Speech to prevent HTTP 401 errors.")
+                            JHint("Note: If using a Google AI Studio key (AIzaSy...), DUI AI automatically routes to Gemini Speech to prevent HTTP 401 errors.")
                         } else {
                             val base by P.ttsBaseUrl.state.collectAsState()
                             val model by P.ttsModel.state.collectAsState()
@@ -616,7 +616,7 @@ fun JarvisSettingsSectionPage(page: JarvisSettingsPage, cardBg: Color, cardBorde
                     JSlider("Pitch", pitch, 0.5f..2f, "%.1f".format(pitch)) { P.ttsPitch.set(it) }
                     val err by JarvisVoice.lastError.collectAsState()
                     err?.let { Text(it, fontSize = 12.sp, color = MaterialTheme.colorScheme.error) }
-                    OutlinedButton(onClick = { scope.launch { JarvisVoice.speak("Hello, I'm Aura. This is how I sound.", wait = false) } }) { Text("Test voice") }
+                    OutlinedButton(onClick = { scope.launch { JarvisVoice.speak("Hello, I'm DUI AI. This is how I sound.", wait = false) } }) { Text("Test voice") }
                     val progress by P.speakProgress.state.collectAsState()
                     JSwitch("Speak progress updates", "Jarvis says a short line while a long step runs.", progress) { P.speakProgress.set(it) }
                     JHint("You can also say “speak slower”, “faster” or “repeat that”: Jarvis handles those at once, without asking the model.")
@@ -843,7 +843,7 @@ fun JarvisSettingsSectionPage(page: JarvisSettingsPage, cardBg: Color, cardBorde
                     var newFact by remember { mutableStateOf("") }
 
                     Text(
-                        "Aura automatically remembers your preferences, project stack, routines, and personal facts across all chats and app restarts.",
+                        "DUI AI automatically remembers your preferences, project stack, routines, and personal facts across all chats and app restarts.",
                         fontSize = 13.sp,
                         color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
                     )
@@ -1004,14 +1004,14 @@ private fun WhatsAppAutoReplySettingsContent(cardBg: Color, cardBorder: BorderSt
                 text = when {
                     hasNotifAccess && listenerConnected -> "Notification Reader Active • Connected"
                     hasNotifAccess -> "Notification Reader Allowed • Binding"
-                    else -> "Permission Required • Turn On Aura Notification Reader"
+                    else -> "Permission Required • Turn On DUI AI Notification Reader"
                 },
                 fontSize = 12.5.sp,
                 fontWeight = FontWeight.SemiBold,
                 color = statusColor
             )
         }
-        JHint("Aura uses Android Notification Listener + RemoteInput to read incoming WhatsApp messages and reply seamlessly without opening WhatsApp.")
+        JHint("DUI AI uses Android Notification Listener + RemoteInput to read incoming WhatsApp messages and reply seamlessly without opening WhatsApp.")
         OutlinedButton(
             onClick = {
                 runCatching {
@@ -1019,7 +1019,7 @@ private fun WhatsAppAutoReplySettingsContent(cardBg: Color, cardBorder: BorderSt
                         Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                     )
                 }.onFailure {
-                    Toast.makeText(context, "Open Settings -> Notification access -> Enable Aura", Toast.LENGTH_LONG).show()
+                    Toast.makeText(context, "Open Settings -> Notification access -> Enable DUI AI", Toast.LENGTH_LONG).show()
                 }
             }
         ) {

@@ -2,7 +2,7 @@ package com.example.gemini.data.live
 
 /**
  * Context-aware voice transcript normalizer for Hindi/Hinglish misrecognitions of the
- * brand name "Aura" / "Aura Pro".
+ * brand name "DUI AI" / "DUI AI Pro".
  *
  * Strictly requires brand/app/pro/wake context so ordinary Hindi conjunctions ("aur" / "और",
  * e.g. "aur neeche scroll karo", "aur batao", "HTML aur CSS") are NEVER altered.
@@ -23,12 +23,12 @@ object AuraBrandAliasNormalizer {
         pattern = """(?iu)(?<!\p{L})(?:aurora|laura|owra|awra|aurya|auria|auraa|aora|oura|ora|aur|औरया|औरा|ओरा)\s+(?:ai|एआई)(?!\p{L})"""
     )
 
-    // 3. Explicit wake greetings directed at Aura ("hey aur", "hello ora", "ok aurora", "hey laura", "सुनो और")
+    // 3. Explicit wake greetings directed at DUI AI ("hey aur", "hello ora", "ok aurora", "hey laura", "सुनो और")
     private val wakePrefixRegex = Regex(
         pattern = """(?iu)(?<!\p{L})(hey|hello|hi|ok|okay|yo|suno|सुनो|हेलो|हाय)\s+(?:aurora|laura|owra|awra|aurat|aurya|auria|auraa|aora|oura|ora|aur|आरा|औरया|औरा|ओरा)(?=[\s,!?]|$)"""
     )
 
-    // 4. Unambiguous phonetic misspellings of Aura (NOT the common Hindi word "aur"/"और" or astronomical "aurora borealis")
+    // 4. Unambiguous phonetic misspellings of DUI AI (NOT the common Hindi word "aur"/"और" or astronomical "aurora borealis")
     private val standalonePhoneticRegex = Regex(
         pattern = """(?iu)(?<!\p{L})(?:aurya|auria|aora|oura|owra|awra|औरया|औरा)(?!\p{L})"""
     )
@@ -43,34 +43,35 @@ object AuraBrandAliasNormalizer {
     )
 
     /**
-     * Normalizes Hindi/Hinglish misrecognitions of "Aura" / "Aura Pro" while preserving
+     * Normalizes Hindi/Hinglish misrecognitions of "DUI AI" / "DUI AI Pro" while preserving
      * ordinary Hindi conjunction uses of "aur" / "और".
      */
     fun normalize(input: String): String {
         if (input.isBlank()) return input
         var text = input
 
-        text = auraProRegex.replace(text, "Aura Pro")
-        text = auraAppRegex.replace(text, "Aura app")
-        text = auraAiRegex.replace(text, "Aura AI")
+        text = auraProRegex.replace(text, "DUI AI Pro")
+        text = auraAppRegex.replace(text, "DUI AI app")
+        text = auraAiRegex.replace(text, "DUI AI")
         text = wakePrefixRegex.replace(text) { m ->
             val greet = m.groupValues[1].replaceFirstChar { ch -> ch.titlecaseChar() }
-            "$greet Aura"
+            "$greet DUI AI"
         }
-        text = appActionContextAfterRegex.replace(text) { m -> "Aura ${m.groupValues[1]}" }
-        text = appActionContextBeforeRegex.replace(text) { m -> "${m.groupValues[1]} Aura" }
-        text = standalonePhoneticRegex.replace(text, "Aura")
+        text = appActionContextAfterRegex.replace(text) { m -> "DUI AI ${m.groupValues[1]}" }
+        text = appActionContextBeforeRegex.replace(text) { m -> "${m.groupValues[1]} DUI AI" }
+        text = standalonePhoneticRegex.replace(text, "DUI AI")
 
         return text
     }
 
     /**
-     * Returns true if [appName] refers to Aura / Aura Pro (including common spoken/ASR variants).
+     * Returns true if [appName] refers to DUI AI / DUI AI Pro (including common spoken/ASR variants).
      */
     fun isAuraAppAlias(appName: String): Boolean {
         val clean = normalize(appName).trim().lowercase()
             .replace(Regex("""\s+"""), " ")
         return clean in setOf(
+            "dui", "dui ai", "dui app", "dui pro", "dui pro app",
             "aura", "aura ai", "aura app", "aura pro", "aura pro app",
             "antigem", "antigem app", "ora", "aora", "oura", "aurya", "aurya pro",
             "aur app", "aurora", "laura", "owra", "awra"

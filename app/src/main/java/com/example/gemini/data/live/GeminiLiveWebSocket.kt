@@ -362,7 +362,7 @@ class GeminiLiveWebSocket(
             // 0f-2. create_new_chat
             put(JSONObject().apply {
                 put("name", "create_new_chat")
-                put("description", "Opens a fresh new chat session inside Aura app with welcome suggestion cards. Call immediately when user asks 'new chat open karo', 'nayi chat shuru karo', 'start a new chat', 'open new chat', or 'fresh chat banao'.")
+                put("description", "Opens a fresh new chat session inside DUI AI app with welcome suggestion cards. Call immediately when user asks 'new chat open karo', 'nayi chat shuru karo', 'start a new chat', 'open new chat', or 'fresh chat banao'.")
                 put("parameters", JSONObject().apply {
                     put("type", "OBJECT")
                     put("properties", JSONObject())
@@ -372,7 +372,7 @@ class GeminiLiveWebSocket(
             // 0f-3. open_chat_by_name
             put(JSONObject().apply {
                 put("name", "open_chat_by_name")
-                put("description", "Opens ANY specific chat, pinned chat, archived chat, old project chat, or renamed conversation inside Aura on screen by searching title, project, pinned status, or database metadata (closes Drawer/Settings/Voice tab cleanly and verifies the active chat switched). Call when user asks e.g. 'jo chat pin hai wo kholo', 'pinned chat open karo', 'Flipkart E-Commerce website wala chat kholo', 'Project Alpha wala chat kholo', or 'Meeting Notes chat open karo'.")
+                put("description", "Opens ANY specific chat, pinned chat, archived chat, old project chat, or renamed conversation inside DUI AI on screen by searching title, project, pinned status, or database metadata (closes Drawer/Settings/Voice tab cleanly and verifies the active chat switched). Call when user asks e.g. 'jo chat pin hai wo kholo', 'pinned chat open karo', 'Flipkart E-Commerce website wala chat kholo', 'Project Alpha wala chat kholo', or 'Meeting Notes chat open karo'.")
                 put("parameters", JSONObject().apply {
                     put("type", "OBJECT")
                     put("properties", JSONObject().apply {
@@ -404,7 +404,7 @@ class GeminiLiveWebSocket(
             // 0f-5. list_recent_chats
             put(JSONObject().apply {
                 put("name", "list_recent_chats")
-                put("description", "Lists recent saved conversations and projects with metadata (ID, title, summary, project path) from Aura's memory database. Call when user asks what chats exist or asks about previous projects.")
+                put("description", "Lists recent saved conversations and projects with metadata (ID, title, summary, project path) from DUI AI's memory database. Call when user asks what chats exist or asks about previous projects.")
                 put("parameters", JSONObject().apply {
                     put("type", "OBJECT")
                     put("properties", JSONObject().apply {
@@ -423,7 +423,7 @@ class GeminiLiveWebSocket(
             // 0f-6. send_message_to_chat
             put(JSONObject().apply {
                 put("name", "send_message_to_chat")
-                put("description", "Natively dispatches a message, prompt, or question directly into Aura AI's chat without using accessibility or requesting screen share. Supports sending to 'CURRENT' chat, a 'NEW' chat, or a specific chat ID/name.")
+                put("description", "Natively dispatches a message, prompt, or question directly into DUI AI's chat without using accessibility or requesting screen share. Supports sending to 'CURRENT' chat, a 'NEW' chat, or a specific chat ID/name.")
                 put("parameters", JSONObject().apply {
                     put("type", "OBJECT")
                     put("properties", JSONObject().apply {
@@ -483,7 +483,7 @@ class GeminiLiveWebSocket(
             // 2. open_website
             put(JSONObject().apply {
                 put("name", "open_website")
-                put("description", "Opens multiple website URLs in Chrome (when external=true) or Aura In-Built Browser. For opening/controlling ONE site or search inside Aura's In-Built Browser, prefer `open_in_app_browser` so DOM controls (`browser_click`, `browser_type`, `browser_scroll`) work immediately.")
+                put("description", "Opens multiple website URLs in Chrome (when external=true) or DUI AI In-Built Browser. For opening/controlling ONE site or search inside DUI AI's In-Built Browser, prefer `open_in_app_browser` so DOM controls (`browser_click`, `browser_type`, `browser_scroll`) work immediately.")
                 put("parameters", JSONObject().apply {
                     put("type", "OBJECT")
                     put("properties", JSONObject().apply {
@@ -511,7 +511,7 @@ class GeminiLiveWebSocket(
             // 3. search_in_chrome
             put(JSONObject().apply {
                 put("name", "search_in_chrome")
-                put("description", "Opens the EXTERNAL Google Chrome app and searches there. ONLY call if user EXPLICITLY says 'Chrome mein search karo' or 'Chrome app mein kholo'. NEVER use for Aura's In-Built Browser (use `open_in_app_browser` or `browser_type` instead).")
+                put("description", "Opens the EXTERNAL Google Chrome app and searches there. ONLY call if user EXPLICITLY says 'Chrome mein search karo' or 'Chrome app mein kholo'. NEVER use for DUI AI's In-Built Browser (use `open_in_app_browser` or `browser_type` instead).")
                 put("parameters", JSONObject().apply {
                     put("type", "OBJECT")
                     put("properties", JSONObject().apply {
@@ -533,7 +533,7 @@ class GeminiLiveWebSocket(
                     put("properties", JSONObject().apply {
                         put("query", JSONObject().apply {
                             put("type", "STRING")
-                            put("description", "Song/video name, or user's mood/request if they asked Aura to pick a good song.")
+                            put("description", "Song/video name, or user's mood/request if they asked DUI AI to pick a good song.")
                         })
                     })
                     put("required", JSONArray().put("query"))
@@ -833,7 +833,7 @@ class GeminiLiveWebSocket(
             // 12b. delegate_research_to_chat
             put(JSONObject().apply {
                 put("name", "delegate_research_to_chat")
-                put("description", "Delegates deep live web search or explicit 'chat me search karo / chat ko bhejo' requests to Aura's Chat agent (`search_web`, `read_url`, and `/last30days`). For 'aaj ka / today / latest / abhi' trends or news, ALWAYS keep use_last30days=false (or call builtin_chrome_search first) so today's results are returned — use use_last30days=true ONLY when the user asks for past 30 days / monthly pulse. NEVER call this for Screen Share requests.")
+                put("description", "Delegates deep live web search or explicit 'chat me search karo / chat ko bhejo' requests to DUI AI's Chat agent (`search_web`, `read_url`, and `/last30days`). For 'aaj ka / today / latest / abhi' trends or news, ALWAYS keep use_last30days=false (or call builtin_chrome_search first) so today's results are returned — use use_last30days=true ONLY when the user asks for past 30 days / monthly pulse. NEVER call this for Screen Share requests.")
                 put("parameters", JSONObject().apply {
                     put("type", "OBJECT")
                     put("properties", JSONObject().apply {
@@ -1089,7 +1089,7 @@ class GeminiLiveWebSocket(
             // 19. request_screen_share
             put(JSONObject().apply {
                 put("name", "request_screen_share")
-                put("description", "Prompts the user with the screen share dialog so Aura can see their screen live in real-time (only for external apps or when visual design inspection is needed — NEVER needed for Aura's own chat or projects).")
+                put("description", "Prompts the user with the screen share dialog so DUI AI can see their screen live in real-time (only for external apps or when visual design inspection is needed — NEVER needed for DUI AI's own chat or projects).")
                 put("parameters", JSONObject().apply {
                     put("type", "OBJECT")
                     put("properties", JSONObject())
@@ -1099,7 +1099,7 @@ class GeminiLiveWebSocket(
             // 20. open_aura_app
             put(JSONObject().apply {
                 put("name", "open_aura_app")
-                put("description", "Brings Aura AI back to the foreground from other apps.")
+                put("description", "Brings DUI AI back to the foreground from other apps.")
                 put("parameters", JSONObject().apply {
                     put("type", "OBJECT")
                     put("properties", JSONObject())
@@ -1208,7 +1208,7 @@ class GeminiLiveWebSocket(
             // 26. open_in_app_browser (Primary)
             put(JSONObject().apply {
                 put("name", "open_in_app_browser")
-                put("description", "Opens ANY website, URL, shortcut (e.g. 'google flow' opens labs.google/fx/tools/flow directly, 'youtube', 'amazon', 'flipkart', 'localhost:3000', 'local server'), or Google search inside Aura's own In-Built Browser and waits for the page to load cleanly so you can control it with browser_read_page/browser_find/browser_click/browser_type/browser_eval_js/delegate_browser_task_to_chat.")
+                put("description", "Opens ANY website, URL, shortcut (e.g. 'google flow' opens labs.google/fx/tools/flow directly, 'youtube', 'amazon', 'flipkart', 'localhost:3000', 'local server'), or Google search inside DUI AI's own In-Built Browser and waits for the page to load cleanly so you can control it with browser_read_page/browser_find/browser_click/browser_type/browser_eval_js/delegate_browser_task_to_chat.")
                 put("parameters", JSONObject().apply {
                     put("type", "OBJECT")
                     put("properties", JSONObject().apply {
@@ -1232,7 +1232,7 @@ class GeminiLiveWebSocket(
             // 26b-26j: Complete In-Built Browser DOM Control Suite (powered by BrowserMcp)
             put(JSONObject().apply {
                 put("name", "browser_read_page")
-                put("description", "Reads the current page inside Aura's In-Built Browser: returns URL, title, interactive element refs (like ref_12), full readable text ('text'), or live viewport image & section verification ('images' — checks whether product images, reviews, sponsored ads, or sign-in are actually visible in viewport).")
+                put("description", "Reads the current page inside DUI AI's In-Built Browser: returns URL, title, interactive element refs (like ref_12), full readable text ('text'), or live viewport image & section verification ('images' — checks whether product images, reviews, sponsored ads, or sign-in are actually visible in viewport).")
                 put("parameters", JSONObject().apply {
                     put("type", "OBJECT")
                     put("properties", JSONObject().apply {
@@ -1270,7 +1270,7 @@ class GeminiLiveWebSocket(
 
             put(JSONObject().apply {
                 put("name", "browser_click")
-                put("description", "Clicks ANY button, organic link, menu item, checkbox, or element inside Aura's In-Built Browser while skipping Sponsored ads and search-bar inputs automatically unless explicitly requested. Pass either 'ref' OR 'target_name' (e.g. 'Google Flow official link', 'Sign in button', 'Go button').")
+                put("description", "Clicks ANY button, organic link, menu item, checkbox, or element inside DUI AI's In-Built Browser while skipping Sponsored ads and search-bar inputs automatically unless explicitly requested. Pass either 'ref' OR 'target_name' (e.g. 'Google Flow official link', 'Sign in button', 'Go button').")
                 put("parameters", JSONObject().apply {
                     put("type", "OBJECT")
                     put("properties", JSONObject().apply {
@@ -1292,7 +1292,7 @@ class GeminiLiveWebSocket(
 
             put(JSONObject().apply {
                 put("name", "browser_type")
-                put("description", "Atomically clears existing text, types cleanly into ANY input field (search box, email/login input, form) inside Aura's In-Built Browser, verifies the DOM input value matches (no duplicate/partial chars), and when submit=true submits the form / clicks Go & verifies URL/page navigation! Pass submit=false when only filling an email/form field without submitting.")
+                put("description", "Atomically clears existing text, types cleanly into ANY input field (search box, email/login input, form) inside DUI AI's In-Built Browser, verifies the DOM input value matches (no duplicate/partial chars), and when submit=true submits the form / clicks Go & verifies URL/page navigation! Pass submit=false when only filling an email/form field without submitting.")
                 put("parameters", JSONObject().apply {
                     put("type", "OBJECT")
                     put("properties", JSONObject().apply {
@@ -1327,7 +1327,7 @@ class GeminiLiveWebSocket(
 
             put(JSONObject().apply {
                 put("name", "browser_scroll")
-                put("description", "Scrolls the webpage inside Aura's In-Built Browser ('down', 'up', 'left', 'right') OR jumps directly to main non-sponsored images ('images'), and returns live verified viewport section + visible images report so you never misread reviews/ads as product photos.")
+                put("description", "Scrolls the webpage inside DUI AI's In-Built Browser ('down', 'up', 'left', 'right') OR jumps directly to main non-sponsored images ('images'), and returns live verified viewport section + visible images report so you never misread reviews/ads as product photos.")
                 put("parameters", JSONObject().apply {
                     put("type", "OBJECT")
                     put("properties", JSONObject().apply {
@@ -1351,7 +1351,7 @@ class GeminiLiveWebSocket(
 
             put(JSONObject().apply {
                 put("name", "browser_navigate")
-                put("description", "Navigates inside Aura's In-Built Browser tab history: 'back', 'forward', 'reload', or 'stop'.")
+                put("description", "Navigates inside DUI AI's In-Built Browser tab history: 'back', 'forward', 'reload', or 'stop'.")
                 put("parameters", JSONObject().apply {
                     put("type", "OBJECT")
                     put("properties", JSONObject().apply {
@@ -1370,7 +1370,7 @@ class GeminiLiveWebSocket(
 
             put(JSONObject().apply {
                 put("name", "browser_tabs")
-                put("description", "Manages tabs and view mode in Aura's In-Built Browser: 'list', 'new', 'switch', 'close', 'desktop', 'mobile'. For 'switch' or 'close', pass 'tab_name' (e.g. 'amazon', 'google', 'first', 'previous', '2') or 'tab_id' so the exact right tab is chosen.")
+                put("description", "Manages tabs and view mode in DUI AI's In-Built Browser: 'list', 'new', 'switch', 'close', 'desktop', 'mobile'. For 'switch' or 'close', pass 'tab_name' (e.g. 'amazon', 'google', 'first', 'previous', '2') or 'tab_id' so the exact right tab is chosen.")
                 put("parameters", JSONObject().apply {
                     put("type", "OBJECT")
                     put("properties", JSONObject().apply {
@@ -1397,7 +1397,7 @@ class GeminiLiveWebSocket(
 
             put(JSONObject().apply {
                 put("name", "browser_media_control")
-                put("description", "Controls HTML5 video/audio or skips ads directly inside Aura's In-Built Browser: 'play', 'pause', 'toggle', 'mute', 'unmute', 'forward', 'rewind', 'skip_ad', 'next', 'fullscreen'.")
+                put("description", "Controls HTML5 video/audio or skips ads directly inside DUI AI's In-Built Browser: 'play', 'pause', 'toggle', 'mute', 'unmute', 'forward', 'rewind', 'skip_ad', 'next', 'fullscreen'.")
                 put("parameters", JSONObject().apply {
                     put("type", "OBJECT")
                     put("properties", JSONObject().apply {
@@ -1420,7 +1420,7 @@ class GeminiLiveWebSocket(
             // 26b. browser_eval_js
             put(JSONObject().apply {
                 put("name", "browser_eval_js")
-                put("description", "Runs JavaScript directly inside Aura's In-Built Browser active tab and returns the result JSON/string. Ideal for resilient DOM actions (clicking SVG heart/wishlist icons, querying structured cards/prices, toggling YouTube Shorts/video state, reading computed states) when ref clicks miss.")
+                put("description", "Runs JavaScript directly inside DUI AI's In-Built Browser active tab and returns the result JSON/string. Ideal for resilient DOM actions (clicking SVG heart/wishlist icons, querying structured cards/prices, toggling YouTube Shorts/video state, reading computed states) when ref clicks miss.")
                 put("parameters", JSONObject().apply {
                     put("type", "OBJECT")
                     put("properties", JSONObject().apply {
@@ -1622,7 +1622,7 @@ class GeminiLiveWebSocket(
                                     })
                                     put("screen_name", JSONObject().apply {
                                         put("type", "STRING")
-                                        put("description", "Internal Aura screen/drawer/plugin/settings name for navigate_app_screen.")
+                                        put("description", "Internal DUI AI screen/drawer/plugin/settings name for navigate_app_screen.")
                                     })
                                     put("chat_name", JSONObject().apply {
                                         put("type", "STRING")
@@ -1688,7 +1688,7 @@ class GeminiLiveWebSocket(
             // 34. start_local_preview_server (#13)
             put(JSONObject().apply {
                 put("name", "start_local_preview_server")
-                put("description", "Starts a verified local HTTP preview server for a web project on port 3000 (auto-detecting Vite/Next/Node vs static HTML via python3 -m http.server), waits for HTTP 200 readiness, and opens http://localhost:<port> inside Aura's In-Built Browser. ALWAYS use this instead of running 'python3 index.html' or manually guessing ports.")
+                put("description", "Starts a verified local HTTP preview server for a web project on port 3000 (auto-detecting Vite/Next/Node vs static HTML via python3 -m http.server), waits for HTTP 200 readiness, and opens http://localhost:<port> inside DUI AI's In-Built Browser. ALWAYS use this instead of running 'python3 index.html' or manually guessing ports.")
                 put("parameters", JSONObject().apply {
                     put("type", "OBJECT")
                     put("properties", JSONObject().apply {
@@ -1702,7 +1702,7 @@ class GeminiLiveWebSocket(
                         })
                         put("open_in_browser", JSONObject().apply {
                             put("type", "BOOLEAN")
-                            put("description", "Whether to automatically open the verified localhost URL in Aura's In-Built Browser (default true).")
+                            put("description", "Whether to automatically open the verified localhost URL in DUI AI's In-Built Browser (default true).")
                         })
                     })
                 })
@@ -1766,7 +1766,7 @@ class GeminiLiveWebSocket(
             // 38. generate_image
             put(JSONObject().apply {
                 put("name", "generate_image")
-                put("description", "Generates a real AI image/artwork/photo immediately from a prompt and saves/displays it inside Aura's Chat & Images Gallery. ALWAYS call this when the user asks to generate, create, draw, or make any picture or image (e.g., 'ek cat ki image banao', 'draw a sunset', 'thumbnail banao'). NEVER refuse or claim you cannot generate images.")
+                put("description", "Generates a real AI image/artwork/photo immediately from a prompt and saves/displays it inside DUI AI's Chat & Images Gallery. ALWAYS call this when the user asks to generate, create, draw, or make any picture or image (e.g., 'ek cat ki image banao', 'draw a sunset', 'thumbnail banao'). NEVER refuse or claim you cannot generate images.")
                 put("parameters", JSONObject().apply {
                     put("type", "OBJECT")
                     put("properties", JSONObject().apply {
@@ -1780,7 +1780,7 @@ class GeminiLiveWebSocket(
                         })
                         put("show_in_chat", JSONObject().apply {
                             put("type", "BOOLEAN")
-                            put("description", "If true (default when inside Aura), immediately open/show the generated image in chat.")
+                            put("description", "If true (default when inside DUI AI), immediately open/show the generated image in chat.")
                         })
                     })
                     put("required", JSONArray().put("prompt"))
@@ -1790,13 +1790,13 @@ class GeminiLiveWebSocket(
             // 39. navigate_app_screen
             put(JSONObject().apply {
                 put("name", "navigate_app_screen")
-                put("description", "Natively opens or closes ANY internal screen, side drawer, drawer tab, plugins page, modal, or settings section inside Aura AI without Android Accessibility clicks. ALWAYS call this when user asks to open Side Drawer, Pinned/Archive/Project drawer tab, Custom AntiGem Plugins, Skills & Plugins, MCP, Settings (or any subsection), Customize, Images Gallery, Projects picker, Themes, Accounts, Model selector, IDE, Terminal, Notes, Files, or to close Drawer/Settings overlays.")
+                put("description", "Natively opens or closes ANY internal screen, side drawer, drawer tab, plugins page, modal, or settings section inside DUI AI without Android Accessibility clicks. ALWAYS call this when user asks to open Side Drawer, Pinned/Archive/Project drawer tab, Custom AntiGem Plugins, Skills & Plugins, MCP, Settings (or any subsection), Customize, Images Gallery, Projects picker, Themes, Accounts, Model selector, IDE, Terminal, Notes, Files, or to close Drawer/Settings overlays.")
                 put("parameters", JSONObject().apply {
                     put("type", "OBJECT")
                     put("properties", JSONObject().apply {
                         put("screen_name", JSONObject().apply {
                             put("type", "STRING")
-                            put("description", "Internal screen/tab target name, e.g. 'Custom AntiGem Plugins', 'Skills & Plugins', 'MCP', 'Drawer', 'Drawer Pin Tab', 'Drawer Archive Tab', 'Drawer Project Tab', 'Close Drawer', 'Settings', 'Aura Voice Settings', 'Customize', 'Images Gallery', 'Projects', 'Themes', 'Accounts', 'Model Selector', 'IDE', 'Terminal', 'Notes', 'Files', 'Browser', 'Chat', 'Close Overlays'.")
+                            put("description", "Internal screen/tab target name, e.g. 'Custom AntiGem Plugins', 'Skills & Plugins', 'MCP', 'Drawer', 'Drawer Pin Tab', 'Drawer Archive Tab', 'Drawer Project Tab', 'Close Drawer', 'Settings', 'DUI AI Voice Settings', 'Customize', 'Images Gallery', 'Projects', 'Themes', 'Accounts', 'Model Selector', 'IDE', 'Terminal', 'Notes', 'Files', 'Browser', 'Chat', 'Close Overlays'.")
                         })
                     })
                     put("required", JSONArray().put("screen_name"))
@@ -1806,7 +1806,7 @@ class GeminiLiveWebSocket(
             // 40. answer_chat_question (#9)
             put(JSONObject().apply {
                 put("name", "answer_chat_question")
-                put("description", "Answers, selects options on, submits, skips, or cancels an active interactive Questionnaire / Choice Card ('Antigravity has a question', 'Standard mode', 'Agent Mode', 'Recommended', 'Submit') inside Aura's chat UI! ALWAYS call this instead of click_ui_element or start_new_chat_task whenever the user selects an option or asks to submit/skip/cancel a chat question.")
+                put("description", "Answers, selects options on, submits, skips, or cancels an active interactive Questionnaire / Choice Card ('Antigravity has a question', 'Standard mode', 'Agent Mode', 'Recommended', 'Submit') inside DUI AI's chat UI! ALWAYS call this instead of click_ui_element or start_new_chat_task whenever the user selects an option or asks to submit/skip/cancel a chat question.")
                 put("parameters", JSONObject().apply {
                     put("type", "OBJECT")
                     put("properties", JSONObject().apply {
@@ -1863,7 +1863,7 @@ class GeminiLiveWebSocket(
             // 42. save_memory
             put(JSONObject().apply {
                 put("name", "save_memory")
-                put("description", "Saves an important personal fact, preference, date, routine, relationship, reminder, or standing rule into Aura's persistent memory across chats and restarts. Call whenever the user explicitly asks to remember something OR mentions any durable important detail worth remembering.")
+                put("description", "Saves an important personal fact, preference, date, routine, relationship, reminder, or standing rule into DUI AI's persistent memory across chats and restarts. Call whenever the user explicitly asks to remember something OR mentions any durable important detail worth remembering.")
                 put("parameters", JSONObject().apply {
                     put("type", "OBJECT")
                     put("properties", JSONObject().apply {
@@ -2059,7 +2059,7 @@ class GeminiLiveWebSocket(
             // 44. recall_memory
             put(JSONObject().apply {
                 put("name", "recall_memory")
-                put("description", "Searches Aura's persistent memory for facts/preferences matching a query. Call when the user asks what you remember about a topic.")
+                put("description", "Searches DUI AI's persistent memory for facts/preferences matching a query. Call when the user asks what you remember about a topic.")
                 put("parameters", JSONObject().apply {
                     put("type", "OBJECT")
                     put("properties", JSONObject().apply {
@@ -2078,7 +2078,7 @@ class GeminiLiveWebSocket(
             // 45. list_memories
             put(JSONObject().apply {
                 put("name", "list_memories")
-                put("description", "Lists all facts currently stored in Aura's persistent memory. Call when the user asks what you remember.")
+                put("description", "Lists all facts currently stored in DUI AI's persistent memory. Call when the user asks what you remember.")
                 put("parameters", JSONObject().apply {
                     put("type", "OBJECT")
                     put("properties", JSONObject().apply {

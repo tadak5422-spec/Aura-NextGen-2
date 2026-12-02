@@ -179,7 +179,7 @@ object LocalEnvironmentManager {
         if (!cnfFile.exists()) {
             runCatching {
                 tlsDir.mkdirs()
-                cnfFile.writeText("# Minimal OpenSSL config for Aura AI\nHOME = .\n")
+                cnfFile.writeText("# Minimal OpenSSL config for DUI AI\nHOME = .\n")
             }
         }
         return if (cnfFile.exists() && cnfFile.canRead()) cnfFile else File("/dev/null")
@@ -195,11 +195,11 @@ object LocalEnvironmentManager {
         return if (certsDir.exists() && certsDir.isDirectory) certsDir else null
     }
     /**
-     * The standalone Aura AI package and the Termux package use their own sandboxed Termux prefix. Older com.antigem
+     * The standalone DUI AI package and the Termux package use their own sandboxed Termux prefix. Older com.antigem
      * installs keep using Ubuntu when one is already installed, preserving their existing rootfs layout.
      */
     fun isTermuxPackage(context: Context): Boolean = context.packageName == "com.termux" ||
-        context.packageName == "com.aura.ai" ||
+        context.packageName == "com.dui.ai" ||
         (context.packageName == "com.antigem" && !isUbuntuInstalled(context))
 
     fun findTermuxExecLibrary(context: Context): File? = findTermuxExecLibrary(context.packageName, context.filesDir)

@@ -161,7 +161,7 @@ object ScrollNodeFinder {
                 roots.add(r)
             }
         }
-        // Fallback: if Aura itself has a scrollable settings/content view active
+        // Fallback: if DUI AI itself has a scrollable settings/content view active
         if (roots.isEmpty()) {
             service.rootInActiveWindow?.let { roots.add(it) }
         }

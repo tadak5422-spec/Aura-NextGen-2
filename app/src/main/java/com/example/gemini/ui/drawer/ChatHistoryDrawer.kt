@@ -732,7 +732,7 @@ fun ChatHistoryDrawer(
                 .fillMaxSize()
                 .statusBarsPadding()
         ) {
-            // ---------------- header: Aura AI on the left, circular 48dp soft elevated search on the right ----------------
+            // ---------------- header: DUI AI on the left, circular 48dp soft elevated search on the right ----------------
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -740,7 +740,7 @@ fun ChatHistoryDrawer(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "Aura AI",
+                    text = "DUI AI",
                     fontSize = 24.sp,
                     fontWeight = FontWeight.SemiBold,
                     letterSpacing = (-0.3).sp,

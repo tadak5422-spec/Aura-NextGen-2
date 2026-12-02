@@ -14,7 +14,7 @@ import java.util.concurrent.TimeUnit
 import java.util.regex.Pattern
 
 /**
- * Background Web Research engine for Aura Voice.
+ * Background Web Research engine for DUI AI Voice.
  * Tries Gemini Google Search Grounding first (when an API key is provided), then falls back
  * across DuckDuckGo HTML, DuckDuckGo Lite, Google Mobile HTML, and Wikipedia OpenSearch JSON API
  * so voice search never fails silently or claims an external platform API is required.

@@ -25,7 +25,7 @@ import java.util.UUID
 import java.util.concurrent.TimeUnit
 
 /**
- * One durable fact in Aura's long-term memory.
+ * One durable fact in DUI AI's long-term memory.
  *
  * Kept deliberately close to the old `AuraMemoryItem` shape so the existing
  * Settings → Jarvis → Persistent Memory UI keeps working without a rewrite.
@@ -649,7 +649,7 @@ object AuraMemoryV2 {
         }.ifBlank { "(none yet)" }
 
         val prompt = buildString {
-            append("You are an automatic long-term memory extractor for Aura AI.\n")
+            append("You are an automatic long-term memory extractor for DUI AI.\n")
             append("Extract ONLY durable facts worth remembering across future conversations:\n")
             append("- Identity/personal info (name, city, profession, college, birthday, age)\n")
             append("- Persistent preferences, likes, dislikes, language/style rules, hobbies\n")
@@ -746,7 +746,7 @@ object AuraMemoryV2 {
                     val u = o.optString("u").trim()
                     val a = o.optString("a").trim()
                     if (u.isNotBlank()) append("User: ").append(u).append('\n')
-                    if (a.isNotBlank()) append("Aura: ").append(a).append('\n')
+                    if (a.isNotBlank()) append("DUI AI: ").append(a).append('\n')
                 }
             }.trim().takeLast(MAX_SHORT_TERM_CHARS)
             writeMeta(META_SUMMARY, summary)

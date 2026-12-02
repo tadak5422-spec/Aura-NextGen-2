@@ -15,9 +15,9 @@ import com.example.gemini.ui.browser.BrowserSessionManager
 import java.util.Locale
 
 /**
- * YouTube controller for Aura:
+ * YouTube controller for DUI AI:
  * - Resolves named OR vague ("your choice") song requests directly to a real videoId (0 quota)
- * - Plays inside native YouTube or Aura's In-Built Browser
+ * - Plays inside native YouTube or DUI AI's In-Built Browser
  * - Handles media keys and smart UI player actions (Skip Ad, Like, Subscribe, Fullscreen)
  */
 object YouTubeController {
@@ -101,7 +101,7 @@ object YouTubeController {
             }
             BrowserSessionManager.instance.openUrl("https://m.youtube.com", newTab = false)
             ChatContextBridge.requestViewMode("BROWSER")
-            return PlayResult(true, null, "YouTube app not installed; opened YouTube in Aura In-Built Browser.")
+            return PlayResult(true, null, "YouTube app not installed; opened YouTube in DUI AI In-Built Browser.")
         }
 
         val effectiveQuery = if (isVagueSurpriseQuery(cleanedInput, rawCleanQ)) {
@@ -170,7 +170,7 @@ object YouTubeController {
         return try {
             BrowserSessionManager.instance.openUrl(url, newTab = false)
             ChatContextBridge.requestViewMode("BROWSER")
-            PlayResult(true, title, "Playing \"$title\" in Aura In-Built Browser ($url).")
+            PlayResult(true, title, "Playing \"$title\" in DUI AI In-Built Browser ($url).")
         } catch (e: Exception) {
             Log.e(TAG, "In-built browser playback failed, falling back to YouTube intent", e)
             searchYouTube(context, cleanQ)
@@ -200,7 +200,7 @@ object YouTubeController {
                 val browserUrl = if (cleanQ.isBlank()) "https://m.youtube.com" else "https://m.youtube.com/results?search_query=$encoded"
                 BrowserSessionManager.instance.openUrl(browserUrl, newTab = false)
                 ChatContextBridge.requestViewMode("BROWSER")
-                PlayResult(true, null, "YouTube app not installed; showing results for \"$cleanQ\" in Aura In-Built Browser.")
+                PlayResult(true, null, "YouTube app not installed; showing results for \"$cleanQ\" in DUI AI In-Built Browser.")
             }
         } catch (e: Exception) {
             Log.e(TAG, "YouTube search intent failed", e)
@@ -242,7 +242,7 @@ object YouTubeController {
             val msm = context.getSystemService(Context.MEDIA_SESSION_SERVICE) as? MediaSessionManager ?: return null
             val component = ComponentName(context, AuraNotificationListenerService::class.java)
             val controllers = msm.getActiveSessions(component)
-                .filter { it.packageName != context.packageName && !it.packageName.contains("gemini") && !it.packageName.contains("aura.ai") }
+                .filter { it.packageName != context.packageName && !it.packageName.contains("gemini") && !it.packageName.contains("dui.ai") && !it.packageName.contains("aura.ai") }
             controllers.firstOrNull {
                 it.packageName.contains("youtube", ignoreCase = true) ||
                     it.playbackState?.state == PlaybackState.STATE_PLAYING
@@ -313,7 +313,7 @@ object YouTubeController {
     /**
      * Executes smart YouTube & short-video player actions (`skip_ad`, `like`, `subscribe`,
      * `fullscreen`, `play_first`, `forward`, `rewind`, `play`, `pause`, `next`, `previous`)
-     * in either Aura's In-Built Browser or native apps (YouTube, YouTube Shorts, Instagram Reels).
+     * in either DUI AI's In-Built Browser or native apps (YouTube, YouTube Shorts, Instagram Reels).
      */
     suspend fun performPlayerAction(context: Context, action: String, seekSeconds: Int = 10): PlayResult {
         val normalized = action.trim().lowercase(Locale.ROOT)

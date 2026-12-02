@@ -28,8 +28,8 @@ import java.util.Locale
 /**
  * Unified in-app permission popup gate. Instead of silently jumping to Android Settings
  * or falsely refusing tasks for "security reasons", missing permissions enqueue a visible
- * Material 3 dialog (when Aura is in foreground) or a WindowManager overlay over the
- * active app (when Aura is in background), explaining why the permission is needed and
+ * Material 3 dialog (when DUI AI is in foreground) or a WindowManager overlay over the
+ * active app (when DUI AI is in background), explaining why the permission is needed and
  * auto-retrying once granted.
  */
 object AuraPermissionGate {
@@ -217,7 +217,7 @@ object AuraPermissionGate {
             context = context,
             type = PermissionType.ACCESSIBILITY,
             title = "Accessibility Service Permission",
-            message = "$actionDescription ke liye Aura AI Automation enable karni hogi. Agar aap Allow karte hain to main ye kaam turant kar sakta hoon.",
+            message = "$actionDescription ke liye DUI AI Automation enable karni hogi. Agar aap Allow karte hain to main ye kaam turant kar sakta hoon.",
             allowLabel = "Open Accessibility Settings",
             onRetry = onRetry
         )
@@ -243,7 +243,7 @@ object AuraPermissionGate {
             context = context,
             type = PermissionType.BATTERY_OPTIMIZATION,
             title = "Battery Optimization Exemption",
-            message = "Vivo/MIUI/Samsung background restrictions Aura AI Automation ko band kar sakti hain. Battery optimization se exempt karein?",
+            message = "Vivo/MIUI/Samsung background restrictions DUI AI Automation ko band kar sakti hain. Battery optimization se exempt karein?",
             allowLabel = "Exempt Battery",
             onRetry = onRetry
         )
@@ -434,7 +434,7 @@ object AuraPermissionGate {
                     context = context,
                     type = PermissionType.OVERLAY,
                     title = "Display Over Other Apps Permission",
-                    message = "YouTube/Instagram jaise apps ke upar Aura ke permission popups dikhane ke liye Display Over Other Apps allow karein.",
+                    message = "YouTube/Instagram jaise apps ke upar DUI AI ke permission popups dikhane ke liye Display Over Other Apps allow karein.",
                     allowLabel = "Allow Overlay"
                 )
             }

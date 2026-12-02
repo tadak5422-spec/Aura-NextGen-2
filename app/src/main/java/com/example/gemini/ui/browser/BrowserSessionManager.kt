@@ -711,7 +711,7 @@ class BrowserSessionManager private constructor() {
     /**
      * Cleanly closes/dismisses the active In-Built Browser view:
      * pauses any playing HTML5 audio/video elements, stops page loading, cancels pending dialogs,
-     * exits fullscreen custom views, and pauses WebView timers without closing Aura itself.
+     * exits fullscreen custom views, and pauses WebView timers without closing DUI AI itself.
      */
     fun closeActiveAndStopMedia() {
         mainHandler.post {
@@ -1252,7 +1252,7 @@ class BrowserSessionManager private constructor() {
                         }
                         return false
                     }
-                    // Intercept intent:// or vnd.youtube: deep links so YouTube or websites stay inside Aura
+                    // Intercept intent:// or vnd.youtube: deep links so YouTube or websites stay inside DUI AI
                     val uriString = uri.toString()
                     if (scheme == "intent" || scheme == "vnd.youtube" || uriString.startsWith("intent:", ignoreCase = true)) {
                         try {

@@ -25,7 +25,7 @@ import kotlinx.coroutines.launch
 
 /**
  * AuraLiveVoiceService: Keeps the Gemini Live duplex audio session, microphone,
- * and WebSocket alive when Aura AI is minimized or when Jarvis is controlling
+ * and WebSocket alive when DUI AI is minimized or when Jarvis is controlling
  * other apps (WhatsApp, Chrome, YouTube, etc.) on the user's phone.
  */
 class AuraLiveVoiceService : Service() {

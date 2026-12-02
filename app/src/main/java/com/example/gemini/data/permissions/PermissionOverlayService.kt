@@ -30,7 +30,7 @@ import com.example.gemini.R
 
 /**
  * Lightweight foreground service that displays a permission prompt over active apps
- * (such as YouTube or Instagram) via WindowManager when Aura is in the background.
+ * (such as YouTube or Instagram) via WindowManager when DUI AI is in the background.
  * Falls back to a high-priority notification with action buttons if overlay permission
  * is not yet granted.
  */
@@ -101,7 +101,7 @@ class PermissionOverlayService : Service() {
         val typeName = intent.getStringExtra(EXTRA_TYPE) ?: return null
         val type = runCatching { AuraPermissionGate.PermissionType.valueOf(typeName) }.getOrNull() ?: return null
         val title = intent.getStringExtra(EXTRA_TITLE)?.takeIf { it.isNotBlank() } ?: "Permission Required"
-        val message = intent.getStringExtra(EXTRA_MESSAGE)?.takeIf { it.isNotBlank() } ?: "Aura needs this permission to continue."
+        val message = intent.getStringExtra(EXTRA_MESSAGE)?.takeIf { it.isNotBlank() } ?: "DUI AI needs this permission to continue."
         val allowLabel = intent.getStringExtra(EXTRA_ALLOW_LABEL)?.takeIf { it.isNotBlank() } ?: "Allow Permission"
         return AuraPermissionGate.Request(
             id = reqId,
@@ -187,7 +187,7 @@ class PermissionOverlayService : Service() {
         }
 
         val badgeView = TextView(this).apply {
-            text = "Aura AI"
+            text = "DUI AI"
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f)
             setTypeface(typeface, Typeface.BOLD)
             setTextColor(Color.parseColor("#4F46E5"))
@@ -301,7 +301,7 @@ class PermissionOverlayService : Service() {
     private fun createForegroundNotification(text: String): Notification {
         return NotificationCompat.Builder(this, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_jarvis_mic)
-            .setContentTitle("Aura AI")
+            .setContentTitle("DUI AI")
             .setContentText(text)
             .setPriority(NotificationCompat.PRIORITY_LOW)
             .setOngoing(true)
@@ -339,10 +339,10 @@ class PermissionOverlayService : Service() {
                 nm.createNotificationChannel(
                     NotificationChannel(
                         CHANNEL_ID,
-                        "Aura Permission Prompts",
+                        "DUI AI Permission Prompts",
                         NotificationManager.IMPORTANCE_HIGH
                     ).apply {
-                        description = "Shows requested permission dialogs when Aura acts in the background"
+                        description = "Shows requested permission dialogs when DUI AI acts in the background"
                     }
                 )
             }

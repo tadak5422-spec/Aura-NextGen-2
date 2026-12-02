@@ -101,7 +101,7 @@ object WhatsAppSendStrategy {
             if (!phoneDigits.isNullOrBlank()) {
                 putExtra("jid", "$phoneDigits@s.whatsapp.net")
             }
-            val clip = ClipData.newRawUri("Aura Images", uris.first())
+            val clip = ClipData.newRawUri("DUI AI Images", uris.first())
             for (i in 1 until uris.size) {
                 clip.addItem(ClipData.Item(uris[i]))
             }

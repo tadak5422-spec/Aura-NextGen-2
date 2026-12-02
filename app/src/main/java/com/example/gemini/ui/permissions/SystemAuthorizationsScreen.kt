@@ -158,14 +158,14 @@ fun SystemAuthorizationsScreen(
                         }
                         Spacer(modifier = Modifier.height(10.dp))
                         Text(
-                            text = "Aura AI • Autonomous Capabilities",
+                            text = "DUI AI • Autonomous Capabilities",
                             fontSize = 15.sp,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSurface
                         )
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
-                            text = "Grant authorizations so Aura can listen, speak duplex, automate screen tasks, and place calls seamlessly.",
+                            text = "Grant authorizations so DUI AI can listen, speak duplex, automate screen tasks, and place calls seamlessly.",
                             fontSize = 12.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             textAlign = androidx.compose.ui.text.style.TextAlign.Center,
@@ -179,7 +179,7 @@ fun SystemAuthorizationsScreen(
             item {
                 AuthCard(
                     title = "Microphone Access",
-                    description = "Required for voice conversations, voice recognition, and real-time audio interaction with Aura.",
+                    description = "Required for voice conversations, voice recognition, and real-time audio interaction with DUI AI.",
                     granted = hasMic,
                     icon = Icons.Outlined.Mic,
                     onAction = {
@@ -222,7 +222,7 @@ fun SystemAuthorizationsScreen(
             item {
                 AuthCard(
                     title = "Display Over Other Apps",
-                    description = "Optional: Allows Aura floating glowing orb to appear anywhere on your phone for quick one-tap voice commands.",
+                    description = "Optional: Allows DUI AI floating glowing orb to appear anywhere on your phone for quick one-tap voice commands.",
                     granted = hasOverlay,
                     icon = Icons.Outlined.Layers,
                     onAction = {
@@ -235,7 +235,7 @@ fun SystemAuthorizationsScreen(
             item {
                 AuthCard(
                     title = "Accessibility Service",
-                    description = "Essential for autonomous AI actions: allows Aura to tap buttons, search apps, type messages, and scroll hands-free on your screen.",
+                    description = "Essential for autonomous AI actions: allows DUI AI to tap buttons, search apps, type messages, and scroll hands-free on your screen.",
                     granted = hasA11y,
                     icon = Icons.Outlined.AccessibilityNew,
                     onAction = {
@@ -248,7 +248,7 @@ fun SystemAuthorizationsScreen(
             item {
                 AuthCard(
                     title = "Screen Share & Live Vision",
-                    description = "Allows Aura to view and explain what is on your screen hands-free when you say 'Screen dekho' or 'Screen share on karo'.",
+                    description = "Allows DUI AI to view and explain what is on your screen hands-free when you say 'Screen dekho' or 'Screen share on karo'.",
                     granted = true, // MediaProjection is requested on-demand at runtime
                     manageLabel = "Configured ✓",
                     icon = Icons.Outlined.ScreenShare,
@@ -262,7 +262,7 @@ fun SystemAuthorizationsScreen(
             item {
                 AuthCard(
                     title = "Notification Reader Access",
-                    description = "Allows Aura to read incoming notifications, extract OTPs, and power WhatsApp Auto-Reply (Smart Confirm & Direct Reply).",
+                    description = "Allows DUI AI to read incoming notifications, extract OTPs, and power WhatsApp Auto-Reply (Smart Confirm & Direct Reply).",
                     granted = hasNotifListener,
                     icon = Icons.Outlined.MarkChatUnread,
                     onAction = {
@@ -289,7 +289,7 @@ fun SystemAuthorizationsScreen(
             item {
                 AuthCard(
                     title = "Phone calls",
-                    description = "Needed only when you ask Aura to place a normal phone call directly.",
+                    description = "Needed only when you ask DUI AI to place a normal phone call directly.",
                     granted = hasPhone,
                     icon = Icons.Outlined.Phone,
                     onAction = {
@@ -317,7 +317,7 @@ fun SystemAuthorizationsScreen(
             item {
                 AuthCard(
                     title = "Nearby Bluetooth devices",
-                    description = "Optional: allows Aura to detect and route audio to a connected headset.",
+                    description = "Optional: allows DUI AI to detect and route audio to a connected headset.",
                     granted = hasBluetooth,
                     icon = Icons.Outlined.Bluetooth,
                     onAction = {
@@ -345,7 +345,7 @@ fun SystemAuthorizationsScreen(
             item {
                 AuthCard(
                     title = "Modify system settings",
-                    description = "Optional: lets Aura adjust screen brightness and volume when you ask.",
+                    description = "Optional: lets DUI AI adjust screen brightness and volume when you ask.",
                     granted = hasSettings,
                     icon = Icons.Outlined.BrightnessMedium,
                     onAction = {
@@ -358,7 +358,7 @@ fun SystemAuthorizationsScreen(
             item {
                 AuthCard(
                     title = "Do Not Disturb Access",
-                    description = "Allows Aura to mute/unmute ringtone, toggle Silent or Do Not Disturb mode, and adjust protected audio streams cleanly.",
+                    description = "Allows DUI AI to mute/unmute ringtone, toggle Silent or Do Not Disturb mode, and adjust protected audio streams cleanly.",
                     granted = hasDndPolicy,
                     icon = Icons.Outlined.DoNotDisturbOn,
                     onAction = {

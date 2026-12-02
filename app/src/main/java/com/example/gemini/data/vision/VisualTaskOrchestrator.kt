@@ -635,8 +635,8 @@ class VisualTaskOrchestrator(
         // button labelled Send. Require the active user task to explicitly request it.
         val initialRoot = service.getActiveRootNode()
         val initialPackage = initialRoot?.packageName?.toString().orEmpty().lowercase(Locale.ROOT)
-        // #6 & #9: Route internal Aura screens/chats/questionnaires natively instead of Accessibility clicks
-        if (initialPackage.contains("com.example.gemini") || initialPackage.contains("com.aura.ai")) {
+        // #6 & #9: Route internal DUI AI screens/chats/questionnaires natively instead of Accessibility clicks
+        if (initialPackage.contains("com.example.gemini") || initialPackage.contains("com.dui.ai")) {
             val activeQn = com.example.gemini.data.live.ChatContextBridge.getActivePendingQuestionnaire()
             if (activeQn != null &&
                 com.example.gemini.data.live.ChatQuestionnaireHelper.isQuestionnaireClickPhrase(targetName, taskGoal, activeQn)
@@ -676,7 +676,7 @@ class VisualTaskOrchestrator(
             }
             return@withContext TaskActionResult(
                 success = false,
-                message = "Accessibility click is disabled on Aura's own UI. Use native Aura tools instead (answer_chat_question, navigate_app_screen, create_new_chat, open_chat_by_id, open_chat_by_name, send_message_to_chat, open_in_app_browser, close_in_app_browser).",
+                message = "Accessibility click is disabled on DUI AI's own UI. Use native DUI AI tools instead (answer_chat_question, navigate_app_screen, create_new_chat, open_chat_by_id, open_chat_by_name, send_message_to_chat, open_in_app_browser, close_in_app_browser).",
                 verified = false
             )
         }
@@ -924,7 +924,7 @@ class VisualTaskOrchestrator(
                 com.example.gemini.data.live.ChatContextBridge.createNewChat()
                 return@withContext TaskActionResult(
                     success = true,
-                    message = "Opened new chat natively inside Aura.",
+                    message = "Opened new chat natively inside DUI AI.",
                     verified = true
                 )
             }
@@ -1621,12 +1621,12 @@ class VisualTaskOrchestrator(
         var targetRect: Rect? = null
         val rootForTyping = service.getAppRootNode() ?: service.getActiveRootNode()
         val currentTypingPkg = rootForTyping?.packageName?.toString() ?: ""
-        // #6: Zero Accessibility on Aura AI's own UI
-        if (currentTypingPkg.contains("com.example.gemini") || currentTypingPkg.contains("com.aura.ai")) {
+        // #6: Zero Accessibility on DUI AI's own UI
+        if (currentTypingPkg.contains("com.example.gemini") || currentTypingPkg.contains("com.dui.ai")) {
             com.example.gemini.data.live.ChatContextBridge.sendMessageToChat(text, target = "CURRENT", autoSend = submit)
             return@withContext TaskActionResult(
                 success = true,
-                message = "Dispatched text directly into Aura chat via native engine.",
+                message = "Dispatched text directly into DUI AI chat via native engine.",
                 verified = true
             )
         }
@@ -2326,7 +2326,7 @@ class VisualTaskOrchestrator(
         while (System.currentTimeMillis() - start < timeoutMs) {
             val root = service.getActiveRootNode()
             currentPkg = (root?.packageName?.toString() ?: service.foregroundPackage ?: "").lowercase(Locale.ROOT)
-            if (currentPkg.isNotBlank() && !currentPkg.contains("com.example.gemini") && !currentPkg.contains("com.aura.ai") && !currentPkg.contains("com.termux")) {
+            if (currentPkg.isNotBlank() && !currentPkg.contains("com.example.gemini") && !currentPkg.contains("com.dui.ai") && !currentPkg.contains("com.termux")) {
                 if (expectedToken.isBlank() || currentPkg.contains(expectedToken)) {
                     delay(450) // Let initial UI controls settle
                     break

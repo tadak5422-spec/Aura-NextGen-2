@@ -335,7 +335,7 @@ private fun ContactEditDialog(
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
-                    text = "Aura will use this to call or send WhatsApp messages.",
+                    text = "DUI AI will use this to call or send WhatsApp messages.",
                     fontSize = 12.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

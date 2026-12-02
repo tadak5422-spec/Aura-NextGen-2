@@ -45,7 +45,7 @@ object WhatsAppAutoReplyManager {
 
     private const val TAG = "WhatsAppAutoReplyMgr"
     private const val CHANNEL_ID = "aura_wa_smart_confirm"
-    private const val CHANNEL_NAME = "Aura WhatsApp Smart Confirm"
+    private const val CHANNEL_NAME = "DUI AI WhatsApp Smart Confirm"
     private const val DEDUPE_WINDOW_MS = 20_000L
     private const val MAX_PENDING = 15
     private const val MAX_LOGS = 40
@@ -164,7 +164,7 @@ object WhatsAppAutoReplyManager {
         recentFingerprints[fingerprint] = nowMs
         pruneOldFingerprints(nowMs)
 
-        // Strict saved-contact resolution (custom Aura contacts first, then exact normalized Android phonebook)
+        // Strict saved-contact resolution (custom DUI AI contacts first, then exact normalized Android phonebook)
         val customMatch = AuraContactsManager.findAutoReplyContactMatch(cleanSender)
         val phoneBookSaved = if (customMatch == null &&
             !parsedGroup &&

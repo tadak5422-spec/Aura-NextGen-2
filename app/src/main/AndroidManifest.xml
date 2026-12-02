@@ -306,7 +306,7 @@
             android:exported="false"
             android:foregroundServiceType="microphone" />
 
-        <!-- Aura Live Voice Service: keeps Gemini Live duplex microphone and WebSocket alive in background -->
+        <!-- DUI AI Live Voice Service: keeps Gemini Live duplex microphone and WebSocket alive in background -->
         <service
             android:name="com.example.gemini.data.live.AuraLiveVoiceService"
             android:exported="false"
@@ -334,14 +334,14 @@
                 android:value="Wireless debugging pairing code entry" />
         </service>
 
-        <!-- Shows permission prompts over other active apps when Aura is in the background -->
+        <!-- Shows permission prompts over other active apps when DUI AI is in the background -->
         <service
             android:name="com.example.gemini.data.permissions.PermissionOverlayService"
             android:exported="false"
             android:foregroundServiceType="specialUse">
             <property
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
-                android:value="Displays requested permission prompts over active apps while Aura works in the background" />
+                android:value="Displays requested permission prompts over active apps while DUI AI works in the background" />
         </service>
 
         <provider
@@ -389,7 +389,7 @@
         <!-- #18 Notification Listener Service for rich notifications + WhatsApp Auto-Reply -->
         <service
             android:name="com.example.gemini.data.automation.AuraNotificationListenerService"
-            android:label="Aura Notification Reader &amp; Auto-Reply"
+            android:label="DUI AI Notification Reader &amp; Auto-Reply"
             android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE"
             android:exported="true">
             <intent-filter>

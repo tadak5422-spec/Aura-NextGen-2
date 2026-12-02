@@ -18,7 +18,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /**
- * ChatDatabase: Android SQLite single-source-of-truth database for Aura chat & voice sessions.
+ * ChatDatabase: Android SQLite single-source-of-truth database for DUI AI chat & voice sessions.
  * Persists session metadata and full conversation history across app restarts.
  */
 class ChatDatabase private constructor(context: Context) :

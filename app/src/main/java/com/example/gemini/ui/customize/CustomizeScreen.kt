@@ -602,7 +602,7 @@ private fun MemorySubScreen(
                 .padding(16.dp)
         ) {
             Text(
-                text = "Facts and instructions Aura has remembered across your conversations to personalize your responses.",
+                text = "Facts and instructions DUI AI has remembered across your conversations to personalize your responses.",
                 fontSize = 13.5.sp,
                 color = Color(0xFF8A8A8E),
                 lineHeight = 18.sp,
@@ -737,7 +737,7 @@ private fun ContactsSubScreen(
                 .padding(16.dp)
         ) {
             Text(
-                text = "Primary contacts for Aura / Jarvis voice calling and messaging integration.",
+                text = "Primary contacts for DUI AI / Jarvis voice calling and messaging integration.",
                 fontSize = 13.5.sp,
                 color = Color(0xFF8A8A8E),
                 modifier = Modifier.padding(bottom = 14.dp)
@@ -1144,7 +1144,7 @@ private fun LocationSubScreen(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text("Use Real-Time GPS", fontSize = 15.sp, fontWeight = FontWeight.Medium)
-                        Text("Allow Aura to query current device location when relevant", fontSize = 12.sp, color = Color(0xFF8A8A8E))
+                        Text("Allow DUI AI to query current device location when relevant", fontSize = 12.sp, color = Color(0xFF8A8A8E))
                     }
                     Switch(
                         checked = useGps,
@@ -1184,7 +1184,7 @@ private fun EmailSubScreen(
                 .padding(16.dp)
         ) {
             Text(
-                text = "Configure your default email account for Aura daily digests and drafted correspondence.",
+                text = "Configure your default email account for DUI AI daily digests and drafted correspondence.",
                 fontSize = 13.5.sp,
                 color = Color(0xFF8A8A8E),
                 modifier = Modifier.padding(bottom = 16.dp)
@@ -1227,7 +1227,7 @@ private fun CalendarSubScreen(
                 .padding(16.dp)
         ) {
             Text(
-                text = "Manage how Aura accesses your schedule and assists with daily planning.",
+                text = "Manage how DUI AI accesses your schedule and assists with daily planning.",
                 fontSize = 13.5.sp,
                 color = Color(0xFF8A8A8E),
                 modifier = Modifier.padding(bottom = 16.dp)

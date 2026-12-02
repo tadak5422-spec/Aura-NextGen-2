@@ -10,7 +10,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
 /**
- * Handles quick-action confirmation / dismissal from Aura's Smart Confirm
+ * Handles quick-action confirmation / dismissal from DUI AI's Smart Confirm
  * WhatsApp notification actions when Gemini Live Voice is not actively running.
  */
 class WhatsAppConfirmActionReceiver : BroadcastReceiver() {

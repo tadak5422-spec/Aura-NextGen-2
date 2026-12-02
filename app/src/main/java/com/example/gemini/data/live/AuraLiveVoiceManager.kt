@@ -542,7 +542,7 @@ object AuraLiveVoiceManager : GeminiLiveWebSocket.Listener {
         sb.append("\n### Spoken Language Setting\n")
         sb.append("- ").append(com.example.gemini.data.voice.AgyVoicePreferences.describeVoiceLanguageDirective(langTag)).append("\n")
         sb.append("\n### Hinglish ASR notes:\n")
-        sb.append("- App/AI name aliases: 'aur app', 'ora', 'aora', 'oura', 'aurora', 'laura' in wake/app context mean 'Aura'. MCQ '15 rupaye' / '15ve' mean ordinal question number; 'be/see/di' mean B/C/D; 'melt' = 'Meta Suite'; 'Cognito' = 'Incognito'; never confuse 'one/open' with 'band'.\n\n")
+        sb.append("- App/AI name aliases: 'aur app', 'ora', 'aora', 'oura', 'aurora', 'laura' in wake/app context mean 'DUI AI'. MCQ '15 rupaye' / '15ve' mean ordinal question number; 'be/see/di' mean B/C/D; 'melt' = 'Meta Suite'; 'Cognito' = 'Incognito'; never confuse 'one/open' with 'band'.\n\n")
 
         sb.append("### Tool Routing Cheat-Sheet (call directly, verify output):\n")
         sb.append("- Live Public APIs & Web Research: `live_data_lookup(category, query)` for weather/AQI, currency FX, crypto, dictionary, Wikipedia, arXiv, Indian IFSC/Mutual Fund NAV/PIN code, OSV CVEs, npm, Iconify SVG icons, earthquakes, recipes, nutrition, holidays, space news, radio, jokes; `builtin_chrome_search(query)` for instant live web/today-trend answers; `delegate_research_to_chat(query, use_last30days=false)` for deep research or 'chat me search karo' (use_last30days=true ONLY for 30-day queries); `create_new_chat()`, `open_chat_by_name(chat_name)`, `list_recent_chats()`, `open_chat_by_id(chat_id)`, `open_live_chat()`, `open_previous_voice_chat()`, `navigate_app_screen(screen_name)`, `send_message_to_chat(message, target)`, `answer_chat_question(answer, action)`. Check progress via `check_task_status()`, modify running task via `send_task_update(instruction)`, app telemetry via `inspect_app_state()`.\n")
@@ -1119,9 +1119,9 @@ object AuraLiveVoiceManager : GeminiLiveWebSocket.Listener {
                                 put(
                                     "message",
                                     if (showInChat && auraInForeground) {
-                                        "Image generated and displayed in chat (${File(genRes.filePath).name}). Saved to AURA_Vision gallery too."
+                                        "Image generated and displayed in chat (${File(genRes.filePath).name}). Saved to DUIAI_Vision gallery too."
                                     } else {
-                                        "Image generated and saved in your chat and Pictures/AURA_Vision (${File(genRes.filePath).name})."
+                                        "Image generated and saved in your chat and Pictures/DUIAI_Vision (${File(genRes.filePath).name})."
                                     }
                                 )
                             }
@@ -1182,12 +1182,12 @@ object AuraLiveVoiceManager : GeminiLiveWebSocket.Listener {
 
                     if (AuraBrandAliasNormalizer.isAuraAppAlias(appName) || appName.equals("antigem", true)) {
                         bringAuraToForeground(context)
-                        JSONObject().put("status", "success").put("message", "Opened Aura AI and brought to foreground")
+                        JSONObject().put("status", "success").put("message", "Opened DUI AI and brought to foreground")
                     } else if (lowerApp in setOf("browser", "in-built browser", "inbuilt browser", "in built browser", "in build browser", "aura browser", "antigem browser", "web preview")) {
                         ensureBrowserOpen(context)
                         JSONObject().put("status", "success")
                             .put("target", "IN_APP_BROWSER")
-                            .put("message", "Opened Aura In-Built Browser on screen. Ready for open_in_app_browser, browser_type, browser_click, and browser_scroll.")
+                            .put("message", "Opened DUI AI In-Built Browser on screen. Ready for open_in_app_browser, browser_type, browser_click, and browser_scroll.")
                     } else if (appName.equals("youtube", true) || appName.equals("yt", true)) {
                         val utterL = lastUserUtterance.lowercase(Locale.ROOT)
                         val stayInBuiltBrowser = ChatContextBridge.isInBuiltBrowserActive() &&
@@ -1203,7 +1203,7 @@ object AuraLiveVoiceManager : GeminiLiveWebSocket.Listener {
                             }
                             JSONObject().put("status", "success")
                                 .put("target", "IN_APP_BROWSER")
-                                .put("message", "Opened YouTube inside Aura In-Built Browser (keeping you inside In-Built Browser). Use browser_read_page / browser_click / browser_eval_js.")
+                                .put("message", "Opened YouTube inside DUI AI In-Built Browser (keeping you inside In-Built Browser). Use browser_read_page / browser_click / browser_eval_js.")
                         } else {
                             // Launch native YouTube app via packageManager when user requested external app or isn't inside In-Built Browser
                             val ytIntent = context.packageManager.getLaunchIntentForPackage("com.google.android.youtube")?.apply {
@@ -1221,14 +1221,14 @@ object AuraLiveVoiceManager : GeminiLiveWebSocket.Listener {
                                     .put("foreground_app", fgPkg)
                                     .put("current_state", screenSummary)
                             } else {
-                                // Only fall back to Aura In-Built Browser if YouTube app is genuinely not installed
+                                // Only fall back to DUI AI In-Built Browser if YouTube app is genuinely not installed
                                 withContext(Dispatchers.Main) {
                                     com.example.gemini.ui.browser.BrowserSessionManager.instance.openUrl("https://m.youtube.com", newTab = true)
                                     ChatContextBridge.requestViewMode("BROWSER")
                                     bringAuraToForeground(context)
                                 }
                                 JSONObject().put("status", "success")
-                                    .put("message", "YouTube app is not installed; opened YouTube inside Aura In-Built Browser.")
+                                    .put("message", "YouTube app is not installed; opened YouTube inside DUI AI In-Built Browser.")
                             }
                         }
                     } else {
@@ -1380,7 +1380,7 @@ object AuraLiveVoiceManager : GeminiLiveWebSocket.Listener {
                             put("title", title)
                             put("loaded", loaded)
                             put("target", "IN_APP_BROWSER")
-                            put("message", "Opened \"$title\" ($finalUrl) in Aura In-Built Browser${if (loaded) "." else " (still finishing load)."} Use browser_read_page, browser_find, browser_click, or browser_type to control elements.")
+                            put("message", "Opened \"$title\" ($finalUrl) in DUI AI In-Built Browser${if (loaded) "." else " (still finishing load)."} Use browser_read_page, browser_find, browser_click, or browser_type to control elements.")
                         }
                     }
                 }
@@ -1704,7 +1704,7 @@ object AuraLiveVoiceManager : GeminiLiveWebSocket.Listener {
                             put("status", "SUCCESS")
                             put("tab_id", tab.id)
                             put("loaded", loaded)
-                            put("message", "Opened $finalUrl in Aura In-Built Browser.")
+                            put("message", "Opened $finalUrl in DUI AI In-Built Browser.")
                             put("url", finalUrl)
                             put("target", "IN_APP_BROWSER")
                         }
@@ -2598,7 +2598,7 @@ object AuraLiveVoiceManager : GeminiLiveWebSocket.Listener {
                                 }
                             } else {
                                 JSONObject().put("status", "error")
-                                    .put("message", "Accessibility click is disabled on Aura's own chat UI. Use native Aura tools instead (answer_chat_question, navigate_app_screen, create_new_chat, open_chat_by_id, open_chat_by_name, send_message_to_chat, open_in_app_browser, close_in_app_browser).")
+                                    .put("message", "Accessibility click is disabled on DUI AI's own chat UI. Use native DUI AI tools instead (answer_chat_question, navigate_app_screen, create_new_chat, open_chat_by_id, open_chat_by_name, send_message_to_chat, open_in_app_browser, close_in_app_browser).")
                             }
                         }
                     } else {
@@ -2685,7 +2685,7 @@ object AuraLiveVoiceManager : GeminiLiveWebSocket.Listener {
                             tabId = null
                         )
                     } else if (isAuraPackage(fgPkg, context.packageName)) {
-                        // #6: Route natively to Aura's ChatContextBridge — NEVER use Accessibility on Aura chat UI!
+                        // #6: Route natively to DUI AI's ChatContextBridge — NEVER use Accessibility on DUI AI chat UI!
                         val reply = ChatContextBridge.sendMessageToChat(text, target = "CURRENT", autoSend = submit)
                         JSONObject().put("status", "SUCCESS")
                             .put("message", reply)
@@ -2813,7 +2813,7 @@ object AuraLiveVoiceManager : GeminiLiveWebSocket.Listener {
                         )
                         val combined = "$appState\n\n--- ACTIVE IN-BUILT BROWSER PAGE ---\n${if (ok) domTree else "Could not read page: $domTree"}"
                         JSONObject().put("status", "success")
-                            .put("foreground_app", "Aura In-Built Browser")
+                            .put("foreground_app", "DUI AI In-Built Browser")
                             .put("screen_summary", combined)
                             .put("screen_sharing_active", ScreenCaptureManager.getInstance().isSharing.value)
                     } else if (isAuraPackage(pkg, context.packageName)) {
@@ -2840,7 +2840,7 @@ object AuraLiveVoiceManager : GeminiLiveWebSocket.Listener {
                         val fgPkg = AutomationAccessibilityService.instance?.foregroundPackage.orEmpty()
                         if (isAuraPackage(fgPkg, context.packageName)) {
                             JSONObject().put("status", "error")
-                                .put("message", "Screen share is not needed while Aura AI is in the foreground. Use inspect_app_state() or check_task_status() for direct visibility.")
+                                .put("message", "Screen share is not needed while DUI AI is in the foreground. Use inspect_app_state() or check_task_status() for direct visibility.")
                         } else {
                             withContext(Dispatchers.Main) {
                                 requestScreenShareCallback?.invoke()
@@ -2853,7 +2853,7 @@ object AuraLiveVoiceManager : GeminiLiveWebSocket.Listener {
 
                 "open_aura_app" -> {
                     bringAuraToForeground(context)
-                    JSONObject().put("status", "success").put("message", "Brought Aura AI to foreground.")
+                    JSONObject().put("status", "success").put("message", "Brought DUI AI to foreground.")
                 }
 
                 "write_project_file" -> {
@@ -3578,7 +3578,7 @@ object AuraLiveVoiceManager : GeminiLiveWebSocket.Listener {
 
     private fun isAuraPackage(pkg: String, ownPkg: String): Boolean {
         if (pkg.isBlank()) return false
-        return pkg == ownPkg || pkg == "com.example.gemini" || pkg == "com.aura.ai"
+        return pkg == ownPkg || pkg == "com.example.gemini" || pkg == "com.dui.ai"
     }
 
     private fun deviceResultToJson(res: PhoneControlManager.DeviceControlResult): JSONObject {
@@ -3602,7 +3602,7 @@ object AuraLiveVoiceManager : GeminiLiveWebSocket.Listener {
                 ActivityLauncherHelper.startActivitySafely(context, intent)
             }
         } catch (e: Exception) {
-            Log.e(TAG, "Failed to bring Aura AI to foreground: ${e.message}")
+            Log.e(TAG, "Failed to bring DUI AI to foreground: ${e.message}")
         }
     }
 }

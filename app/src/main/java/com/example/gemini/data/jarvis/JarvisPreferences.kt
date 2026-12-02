@@ -84,7 +84,7 @@ object JarvisPreferences {
     val quizReadOnlyMode = pref("quiz_read_only_mode", false)
 
     // ---- voice output
-    /** "deepgram" (Deepgram Aura TTS), "gemini" (Google Gemini Audio API), "android" (device TTS), "google_cloud" or "openai". */
+    /** "deepgram" (Deepgram DUI AI TTS), "gemini" (Google Gemini Audio API), "android" (device TTS), "google_cloud" or "openai". */
     val ttsEngine = pref("tts_engine", "deepgram")
     val ttsVoice = pref("tts_voice", "Charon")
     val ttsLanguage = pref("tts_language", "")
@@ -104,7 +104,7 @@ object JarvisPreferences {
 
     // ---- personality and the user's own notes (sent with the first message of every Jarvis chat)
     /**
-     * Whom Aura/Jarvis speaks as: "male" (default), "female", or "neutral".
+     * Whom DUI AI/Jarvis speaks as: "male" (default), "female", or "neutral".
      * Decides masculine Hindi/Bhojpuri/Nepali grammar ("kar raha hoon" vs "kar rahi hoon").
      */
     val persona = pref("persona", "male")
@@ -254,7 +254,7 @@ object JarvisPreferences {
     // ---- #18 WhatsApp Notification Auto-Reply (Smart Confirm Mode default)
     /** Master switch for listening to incoming WhatsApp notifications. */
     val waAutoReplyEnabled = pref("wa_auto_reply_enabled", true)
-    /** When false (default), Aura enters Smart Confirm Mode and asks/confirms before replying. When true, verified saved contacts in 1:1 chats get Direct Auto-Reply. */
+    /** When false (default), DUI AI enters Smart Confirm Mode and asks/confirms before replying. When true, verified saved contacts in 1:1 chats get Direct Auto-Reply. */
     val waDirectSavedContacts = pref("wa_direct_saved_contacts", false)
     /** Use Gemini quick draft when possible; falls back to contextual Hinglish template offline. */
     val waAutoReplyAiDraft = pref("wa_auto_reply_ai_draft", true)

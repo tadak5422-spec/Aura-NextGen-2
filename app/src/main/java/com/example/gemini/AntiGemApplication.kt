@@ -81,7 +81,7 @@ class AntiGemApplication : Application(), coil.ImageLoaderFactory {
             if (!a11yRunning && a11yEnabled) {
                 com.example.gemini.data.automation.AutomationAccessibilityService.postWatchdogNotification(
                     context = this,
-                    title = "Aura AI Automation Restart Needed",
+                    title = "DUI AI Automation Restart Needed",
                     message = "Accessibility Service restart chahiye. Tap karo aur OFF karke dubara ON karein."
                 )
             }

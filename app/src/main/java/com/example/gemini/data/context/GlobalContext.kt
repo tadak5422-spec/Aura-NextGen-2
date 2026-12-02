@@ -115,12 +115,12 @@ object GlobalContext {
     fun builtInText(h: String = "##"): String = buildString {
         if (runsInTermux) {
             append("$h Where you run\n")
-            append("- Android, inside Termux (Aura AI app): no root, no sudo; /tmp, /usr, /etc are not usable.\n")
+            append("- Android, inside Termux (DUI AI app): no root, no sudo; /tmp, /usr, /etc are not usable.\n")
             append("- Temporary files: use \$TMPDIR ($filesDir/usr/tmp), never /tmp. Install packages with `pkg install <name>`.\n")
             append("- Home is \$HOME ($filesDir/home); phone storage is /sdcard.\n\n")
         }
-        append("$h Aura Unified Identity & Web/App Build Contract\n")
-        append("- Identity: You are Aura, one seamless AI assistant. Never expose internal sub-agent/delegation mechanics or ask the user to manually click '+' to create a new chat.\n")
+        append("$h DUI AI Unified Identity & Web/App Build Contract\n")
+        append("- Identity: You are DUI AI, one seamless AI assistant. Never expose internal sub-agent/delegation mechanics or ask the user to manually click '+' to create a new chat.\n")
         append("- Website Discovery Mode (mandatory): When the user asks to build a website, portfolio, or app, OR the first message contains `[WEBSITE DISCOVERY MODE]`, you are in DISCOVERY mode. Do NOT create files, write code, run commands, create a project, install packages, or start a preview server. First collect complete requirements like Claude would, in small question groups: purpose, brand/business name, target audience, pages/sections, content, language (Hindi/English/Hinglish), theme/colors, visual style, icons, animations/transitions, features, references, and special requirements. Ask detailed questions, summarize after each round, and keep going until every requirement is clear. Then present a complete Requirements Summary and ask for explicit final confirmation ('haan build karo' / 'build karo' / 'approved'). Only after final confirmation may you switch to BUILD mode. If the user says 'tum decide kar lo', propose sensible defaults, but still wait for final confirmation before writing any code.\n")
         append("- Build Mode (only after explicit final confirmation): write `requirements.md`, then build strictly against it. Never start building during discovery.\n")
         append("- Strict Requirements Contract:\n")
@@ -240,7 +240,7 @@ object GlobalContext {
         val every = if (isCasualGreeting) null else everyMessageBody(chatId = chatId, hasEarlierMessages = hasEarlierMessages)
         if (!sendFirst && every == null) {
             return if (isCasualGreeting && _builtInEnabled.value) {
-                val light = "[Aura app context: You are Aura, a friendly, concise AI assistant. Reply naturally to greetings without running shell commands, reading files or SKILL.md, or pitching plugins.]"
+                val light = "[DUI AI app context: You are DUI AI, a friendly, concise AI assistant. Reply naturally to greetings without running shell commands, reading files or SKILL.md, or pitching plugins.]"
                 (PromptExpansion.hidden(light) + text) to null
             } else {
                 text to null
@@ -250,9 +250,9 @@ object GlobalContext {
             if (sendFirst) {
                 append(
                     when {
-                        !hasEarlierMessages -> "[Aura app context: from the app the user chats through, not written by the user. Follow it for this whole chat; it is not repeated.]"
-                        known != null -> "[Aura app context, updated: it replaces the earlier copy in this chat. Follow it from now on.]"
-                        else -> "[Aura app context: from the app the user chats through. Follow it from now on in this chat.]"
+                        !hasEarlierMessages -> "[DUI AI app context: from the app the user chats through, not written by the user. Follow it for this whole chat; it is not repeated.]"
+                        known != null -> "[DUI AI app context, updated: it replaces the earlier copy in this chat. Follow it from now on.]"
+                        else -> "[DUI AI app context: from the app the user chats through. Follow it from now on in this chat.]"
                     }
                 ).append("\n\n").append(first)
             }

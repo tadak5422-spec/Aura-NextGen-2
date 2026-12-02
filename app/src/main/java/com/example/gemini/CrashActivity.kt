@@ -45,7 +45,7 @@ class CrashActivity : Activity() {
         }
 
         val title = TextView(this).apply {
-            text = "Aura AI stopped unexpectedly"
+            text = "DUI AI stopped unexpectedly"
             setTextColor(Color.WHITE)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 19f)
             setTypeface(Typeface.DEFAULT_BOLD)
@@ -53,7 +53,7 @@ class CrashActivity : Activity() {
         root.addView(title)
 
         val subtitle = TextView(this).apply {
-            text = "Crash log saved to Downloads/AuraAI_last_crash.txt. You can copy this trace to fix the issue:"
+            text = "Crash log saved to Downloads/DUIAI_last_crash.txt. You can copy this trace to fix the issue:"
             setTextColor(Color.parseColor("#B0B7C3"))
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
             setPadding(0, dp(6), 0, dp(12))
@@ -90,7 +90,7 @@ class CrashActivity : Activity() {
             text = "Copy Error"
             setOnClickListener {
                 val cm = getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
-                cm?.setPrimaryClip(ClipData.newPlainText("Aura AI Crash", trace))
+                cm?.setPrimaryClip(ClipData.newPlainText("DUI AI Crash", trace))
                 Toast.makeText(this@CrashActivity, "Crash trace copied", Toast.LENGTH_SHORT).show()
             }
         }

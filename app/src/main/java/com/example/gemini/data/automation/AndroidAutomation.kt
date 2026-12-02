@@ -85,7 +85,7 @@ object AndroidAutomation {
     fun notReadyMessage(context: Context): String? = when {
         isServiceRunning() -> null
         isServiceEnabledInSettings(context) -> "Android Automation's accessibility service is turned on but not running. " +
-            "Ask the user to turn \"Aura AI Automation\" off and on again in Android Settings → Accessibility, then reconnect this MCP server."
+            "Ask the user to turn \"DUI AI Automation\" off and on again in Android Settings → Accessibility, then reconnect this MCP server."
         else -> "Android Automation is not set up. Ask the user to open AntiGem → Settings → Android Automation and grant the permissions there " +
             "(the Accessibility service; on Android 13+ they may first need App info → ⋮ → Allow restricted settings). Then reconnect this MCP server."
     }
@@ -1154,14 +1154,14 @@ object AndroidAutomation {
         val name = args.optString("name").trim().ifBlank { args.optString("app").trim() }
         val rawPkg = args.optString("package").trim()
 
-        if (name.equals("aura", true) || name.equals("aura ai", true) || name.equals("antigem", true)) {
+        if (name.equals("dui", true) || name.equals("dui ai", true) || name.equals("aura", true) || name.equals("aura ai", true) || name.equals("antigem", true)) {
             val intent = context.packageManager.getLaunchIntentForPackage(context.packageName)?.apply {
                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT or Intent.FLAG_ACTIVITY_SINGLE_TOP)
             }
             if (intent != null) {
                 svc.startActivity(intent)
                 svc.awaitIdle(500, 2_000)
-                return text("Opened Aura AI. ${foreground(svc)}")
+                return text("Opened DUI AI. ${foreground(svc)}")
             }
         }
 

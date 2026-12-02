@@ -219,13 +219,13 @@ object AppLauncher {
 
     fun openAppResult(context: Context, spokenName: String, appNumber: Int? = null): OpenAppResult {
         val pm = context.packageManager
-        // #23: Recognize Aura / Aura Pro spoken aliases directly
+        // #23: Recognize DUI AI / DUI AI Pro spoken aliases directly
         if (com.example.gemini.data.live.AuraBrandAliasNormalizer.isAuraAppAlias(spokenName)) {
             val ownIntent = pm.getLaunchIntentForPackage(context.packageName)?.apply {
                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT or Intent.FLAG_ACTIVITY_SINGLE_TOP)
             }
             if (ownIntent != null && ActivityLauncherHelper.startActivitySafely(context, ownIntent)) {
-                return OpenAppResult.Success(InstalledApp(label = "Aura AI", packageName = context.packageName))
+                return OpenAppResult.Success(InstalledApp(label = "DUI AI", packageName = context.packageName))
             }
         }
         val matches = findMatchingApps(context, spokenName)

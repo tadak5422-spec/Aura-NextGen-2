@@ -330,7 +330,7 @@ fun ChatScreen(
             com.example.gemini.data.live.ChatContextBridge.requestCloseDrawer.value = false
         }
     }
-    // The clean Aura UI is permanent across all conversations.
+    // The clean DUI AI UI is permanent across all conversations.
     val isAuraHome = !isInFloatingWindow
     val auraAutoSend by com.example.gemini.data.jarvis.JarvisPreferences.autoSend.state.collectAsState()
     val isNetworkConnected by viewModel.isNetworkConnectedState.collectAsState()
@@ -506,7 +506,7 @@ fun ChatScreen(
             com.example.gemini.data.live.AuraLiveVoiceManager.handleActionTap(context)
         } else {
             com.example.gemini.ui.components.AppToastHelper.showToast(
-                "Aura voice needs microphone access.", com.example.gemini.ui.components.ChatToastType.ERROR
+                "DUI AI voice needs microphone access.", com.example.gemini.ui.components.ChatToastType.ERROR
             )
         }
     }

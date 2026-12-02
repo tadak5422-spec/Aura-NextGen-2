@@ -234,11 +234,11 @@ fun ChatInputBar(
     onDeleteQueued: (String) -> Unit = {},
     /** Antigravity chats: start a live voice call with the agent (null = no call button). */
     onStartVoiceCall: (() -> Unit)? = null,
-    /** Trigger Aura AI voice mode (ChatGPT voice button). */
+    /** Trigger DUI AI voice mode (ChatGPT voice button). */
     onStartVoiceMode: (() -> Unit)? = null,
     /** A voice call is running (the call button lights up and opens it). */
     voiceCallActive: Boolean = false,
-    /** Compact light composer used on Aura AI's dedicated home screen. */
+    /** Compact light composer used on DUI AI's dedicated home screen. */
     auraHomeStyle: Boolean = false,
     modifier: Modifier = Modifier
 ) {
@@ -1432,7 +1432,7 @@ fun ChatInputBar(
                             }
                         }
 
-                        // The regular composer keeps its multiline input above the controls. Aura's home composer
+                        // The regular composer keeps its multiline input above the controls. DUI AI's home composer
                         // places a single-line field inline between the attachment and voice actions below.
                         if (!auraHomeStyle) TextField(
                             state = textFieldState,

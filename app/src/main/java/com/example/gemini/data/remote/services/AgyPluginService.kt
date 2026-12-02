@@ -215,7 +215,7 @@ class AgyPluginService(
                         if (!sslCnf.exists()) {
                             runCatching {
                                 sslCnf.parentFile?.mkdirs()
-                                sslCnf.writeText("# Minimal OpenSSL config for Aura AI\nHOME = .\n")
+                                sslCnf.writeText("# Minimal OpenSSL config for DUI AI\nHOME = .\n")
                             }
                         }
                         envMap["OPENSSL_CONF"] = if (sslCnf.exists() && sslCnf.canRead()) sslCnf.absolutePath else "/dev/null"

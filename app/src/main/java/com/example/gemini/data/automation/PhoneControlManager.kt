@@ -211,7 +211,7 @@ class PhoneControlManager(private val context: Context) {
                 verified = false,
                 permissionRequired = true,
                 setting = "brightness",
-                message = "Opened 'Modify System Settings' permission screen for Aura. Please enable it so screen brightness can be changed."
+                message = "Opened 'Modify System Settings' permission screen for DUI AI. Please enable it so screen brightness can be changed."
             )
         }
 
@@ -280,7 +280,7 @@ class PhoneControlManager(private val context: Context) {
                 verified = false,
                 permissionRequired = true,
                 setting = "auto_brightness",
-                message = "Opened 'Modify System Settings' permission screen for Aura. Please enable it to toggle Adaptive Brightness."
+                message = "Opened 'Modify System Settings' permission screen for DUI AI. Please enable it to toggle Adaptive Brightness."
             )
         }
         return try {
@@ -318,7 +318,7 @@ class PhoneControlManager(private val context: Context) {
                 verified = false,
                 permissionRequired = true,
                 setting = "brightness",
-                message = "Opened 'Modify System Settings' permission screen for Aura so brightness can be adjusted."
+                message = "Opened 'Modify System Settings' permission screen for DUI AI so brightness can be adjusted."
             )
         }
         val currentPercent = readCurrentBrightnessPercent()
@@ -436,7 +436,7 @@ class PhoneControlManager(private val context: Context) {
                 verified = false,
                 permissionRequired = true,
                 setting = "ringer_mode",
-                message = "Do Not Disturb Access permission popup shown on screen. Tap Allow Permission so Aura can switch ringer to Silent."
+                message = "Do Not Disturb Access permission popup shown on screen. Tap Allow Permission so DUI AI can switch ringer to Silent."
             )
         }
         return try {
@@ -509,7 +509,7 @@ class PhoneControlManager(private val context: Context) {
                 verified = false,
                 permissionRequired = true,
                 setting = "dnd",
-                message = "Do Not Disturb Access permission popup shown on screen. Please allow permission so Aura can toggle DND."
+                message = "Do Not Disturb Access permission popup shown on screen. Please allow permission so DUI AI can toggle DND."
             )
         }
         return try {
@@ -816,7 +816,7 @@ class PhoneControlManager(private val context: Context) {
     ): DeviceControlResult {
         val h = hour.coerceIn(0, 23)
         val m = minute.coerceIn(0, 59)
-        val cleanLabel = label.trim().ifBlank { "Aura Alarm" }
+        val cleanLabel = label.trim().ifBlank { "DUI AI Alarm" }
         val baseIntent = Intent(AlarmClock.ACTION_SET_ALARM).apply {
             putExtra(AlarmClock.EXTRA_HOUR, h)
             putExtra(AlarmClock.EXTRA_MINUTES, m)
@@ -863,7 +863,7 @@ class PhoneControlManager(private val context: Context) {
 
     fun setTimerDetailed(seconds: Int, label: String = ""): DeviceControlResult {
         val secs = seconds.coerceIn(1, 24 * 3600)
-        val cleanLabel = label.trim().ifBlank { "Aura Timer" }
+        val cleanLabel = label.trim().ifBlank { "DUI AI Timer" }
         val intent = Intent(AlarmClock.ACTION_SET_TIMER).apply {
             putExtra(AlarmClock.EXTRA_LENGTH, secs)
             putExtra(AlarmClock.EXTRA_MESSAGE, cleanLabel)
@@ -921,7 +921,7 @@ class PhoneControlManager(private val context: Context) {
                 verified = false,
                 permissionRequired = true,
                 setting = "auto_rotate",
-                message = "Opened 'Modify System Settings' permission screen for Aura so Auto-rotate can be changed."
+                message = "Opened 'Modify System Settings' permission screen for DUI AI so Auto-rotate can be changed."
             )
         }
         return try {
@@ -949,7 +949,7 @@ class PhoneControlManager(private val context: Context) {
                 verified = false,
                 permissionRequired = true,
                 setting = "screen_timeout",
-                message = "Opened 'Modify System Settings' permission screen for Aura so screen timeout can be changed."
+                message = "Opened 'Modify System Settings' permission screen for DUI AI so screen timeout can be changed."
             )
         }
         return try {

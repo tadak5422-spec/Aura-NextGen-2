@@ -3,7 +3,7 @@ package com.example.gemini.ui.gallery
 import java.util.Locale
 
 /**
- * Pure-Kotlin URI/path normalizer and duplicate filter for Aura's Images gallery.
+ * Pure-Kotlin URI/path normalizer and duplicate filter for DUI AI's Images gallery.
  * Excludes user camera/uploaded attachments and collapses duplicate path/base64 references.
  */
 object ImageGalleryDeduplicator {

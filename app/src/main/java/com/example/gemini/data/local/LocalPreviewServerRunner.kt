@@ -15,13 +15,13 @@ import java.net.ServerSocket
 import java.net.URL
 
 /**
- * Verified local development server launcher for Aura website/app builds.
+ * Verified local development server launcher for DUI AI website/app builds.
  *
  * - Strictly blocks invalid `python3 index.html` / `python *.html` execution attempts.
  * - Auto-detects project type (Node/Vite/Next vs static HTML/CSS/JS).
  * - Picks preferred port 3000, automatically falling back to the next free port (3001..3025).
  * - Polls http://127.0.0.1:<port> until HTTP 200 (up to 10s).
- * - Opens the verified http://localhost:<actualPort> in Aura's In-Built Browser and emits
+ * - Opens the verified http://localhost:<actualPort> in DUI AI's In-Built Browser and emits
  *   a ServerReady event on AuraAgentEventBus.
  */
 object LocalPreviewServerRunner {
@@ -99,7 +99,7 @@ object LocalPreviewServerRunner {
 
     /**
      * Resolves a project directory (from explicit argument, active project context, or latest folder with index.html/package.json),
-     * starts the appropriate server on port 3000 (or next free port), waits for HTTP 200, and optionally opens Aura's In-Built Browser.
+     * starts the appropriate server on port 3000 (or next free port), waits for HTTP 200, and optionally opens DUI AI's In-Built Browser.
      */
     suspend fun startAndVerifyPreview(
         context: Context,
@@ -231,9 +231,9 @@ object LocalPreviewServerRunner {
             }
             val pageTitle = withContext(Dispatchers.Main) { tab.title.trim() }
             browserVerifiedNote = if (pageTitle.isNotBlank() && !pageTitle.equals("New Tab", ignoreCase = true)) {
-                " and verified loaded in Aura's In-Built Browser ('$pageTitle')."
+                " and verified loaded in DUI AI's In-Built Browser ('$pageTitle')."
             } else {
-                " and opened in Aura's In-Built Browser."
+                " and opened in DUI AI's In-Built Browser."
             }
         }
 

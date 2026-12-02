@@ -1,7 +1,7 @@
 package com.example.gemini.data.prompt
 
 /**
- * Aura's prompt brain, kept in one place instead of being buried inside the voice manager.
+ * DUI AI's prompt brain, kept in one place instead of being buried inside the voice manager.
  *
  * The wording is intentionally short and rule-like. Long prompts with overlapping instructions
  * were one of the causes of the live model repeating itself and forgetting what it had just said.

@@ -3,7 +3,7 @@ package com.example.gemini.data.live
 import java.util.Locale
 
 /**
- * Pure-Kotlin internal navigation resolver for Aura AI's own screens, drawer tabs,
+ * Pure-Kotlin internal navigation resolver for DUI AI's own screens, drawer tabs,
  * plugin pages, settings sections, and top-level view modes.
  * Allows Voice to open any internal screen directly without Android Accessibility clicks.
  */
@@ -207,9 +207,10 @@ object AppNavigationRouter {
         }
         if (normalized.contains("voice setting") ||
             normalized.contains("aura voice") ||
+            normalized.contains("dui voice") ||
             normalized.contains("jarvis setting")
         ) {
-            return NavTarget.Settings("JARVIS", "Aura Voice Settings")
+            return NavTarget.Settings("JARVIS", "DUI AI Voice Settings")
         }
         if (normalized.contains("task") && !normalized.contains("background task")) {
             return NavTarget.Settings("JARVIS_TASKS", "Tasks")

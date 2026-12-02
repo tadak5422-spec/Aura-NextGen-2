@@ -18,13 +18,13 @@ import kotlin.system.exitProcess
 
 /**
  * Installs a lightweight, dependency-free global uncaught exception handler that
- * records any fatal crash trace to app storage & Downloads/AuraAI_last_crash.txt
+ * records any fatal crash trace to app storage & Downloads/DUIAI_last_crash.txt
  * and opens [CrashActivity] in a dedicated `:crash` process instead of closing silently.
  */
 object CrashLogger {
 
     private const val TAG = "AuraCrashLogger"
-    private const val DOWNLOAD_CRASH_FILE = "AuraAI_last_crash.txt"
+    private const val DOWNLOAD_CRASH_FILE = "DUIAI_last_crash.txt"
 
     @Volatile
     private var installed = false
@@ -94,7 +94,7 @@ object CrashLogger {
         SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS", Locale.US).format(Date())
 
     private fun buildReport(threadName: String, throwable: Throwable): String = buildString {
-        appendLine("Aura AI Crash Report")
+        appendLine("DUI AI Crash Report")
         appendLine("Time: ${nowStamp()}")
         appendLine("Version: ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE}) [${BuildConfig.FLAVOR}/${BuildConfig.BUILD_TYPE}]")
         appendLine("Device: ${Build.MANUFACTURER} ${Build.MODEL} (SDK ${Build.VERSION.SDK_INT})")

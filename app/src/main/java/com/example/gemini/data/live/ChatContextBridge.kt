@@ -399,13 +399,13 @@ object ChatContextBridge {
     }
 
     /**
-     * Opens any internal screen, drawer tab, plugins page, or Settings section inside Aura AI
+     * Opens any internal screen, drawer tab, plugins page, or Settings section inside DUI AI
      * directly via ViewModel & Compose state flows and waits for acknowledgment.
      */
     suspend fun navigateToInternalScreen(rawTarget: String): InternalNavResult {
-        val vm = viewModel ?: return InternalNavResult(false, "Aura screen controller is not ready yet.")
+        val vm = viewModel ?: return InternalNavResult(false, "DUI AI screen controller is not ready yet.")
         val target = AppNavigationRouter.resolve(rawTarget)
-            ?: return InternalNavResult(false, "Could not recognize Aura screen '$rawTarget'.")
+            ?: return InternalNavResult(false, "Could not recognize DUI AI screen '$rawTarget'.")
 
         if (target is AppNavigationRouter.NavTarget.ViewMode) {
             withContext(Dispatchers.Main) {
@@ -442,11 +442,11 @@ object ChatContextBridge {
         val deadline = System.currentTimeMillis() + 1_200L
         while (System.currentTimeMillis() < deadline) {
             if (acknowledgedNavCommandId >= cmdId) {
-                return InternalNavResult(true, "Opened ${target.label} inside Aura.", target.label)
+                return InternalNavResult(true, "Opened ${target.label} inside DUI AI.", target.label)
             }
             delay(40L)
         }
-        return InternalNavResult(false, "FAILED: Aura UI did not acknowledge opening '${target.label}'.")
+        return InternalNavResult(false, "FAILED: DUI AI UI did not acknowledge opening '${target.label}'.")
     }
 
     fun getCurrentConversation(): Conversation? = viewModel?.currentConversation?.value
@@ -809,7 +809,7 @@ object ChatContextBridge {
     }
 
     /**
-     * Natively creates a dedicated new chat thread inside Aura and dispatches the task prompt directly.
+     * Natively creates a dedicated new chat thread inside DUI AI and dispatches the task prompt directly.
      * Prevents duplicate execution, prompt looping, or leaking wrapper strings.
      */
     suspend fun startNewChatTask(prompt: String): String = withContext(Dispatchers.Main) {
@@ -1090,7 +1090,7 @@ object ChatContextBridge {
                 append("Open Tabs: $allTabsSummary\n")
             }
             append("Rules:\n")
-            append("1. Execute ONLY inside Aura's In-Built Browser using `browser_mcp` tools (`browser_eval_js`, `browser_read_page`, `browser_find`, `browser_computer`, `browser_batch`). DO NOT open external Chrome/system browser apps and DO NOT start `[WEBSITE DISCOVERY MODE]`.\n")
+            append("1. Execute ONLY inside DUI AI's In-Built Browser using `browser_mcp` tools (`browser_eval_js`, `browser_read_page`, `browser_find`, `browser_computer`, `browser_batch`). DO NOT open external Chrome/system browser apps and DO NOT start `[WEBSITE DISCOVERY MODE]`.\n")
             append("2. Prefer `browser_eval_js` for resilient DOM interactions (like/wishlist heart icons, playback state, CSS selector queries, or reading clean prices/results).\n")
             append("3. Verify the DOM/page state changed after acting and report concisely.\n\n")
             append("User Task: $cleanInstruction")
@@ -1251,7 +1251,7 @@ object ChatContextBridge {
 
     /**
      * Programmatically closes the In-Built Browser, stops WebView media/timers cleanly,
-     * and returns to the previous Aura screen without triggering Android Recents or Accessibility Back.
+     * and returns to the previous DUI AI screen without triggering Android Recents or Accessibility Back.
      */
     fun closeInAppBrowser(): String {
         try {
@@ -1351,7 +1351,7 @@ object ChatContextBridge {
     }
 
     /**
-     * Inspects the internal state of the whole Aura app (chats, background tasks, open servers, active project).
+     * Inspects the internal state of the whole DUI AI app (chats, background tasks, open servers, active project).
      */
     suspend fun inspectAppState(): String = withContext(Dispatchers.IO) {
         val sb = StringBuilder()
